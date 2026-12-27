@@ -3,7 +3,7 @@ import { filterProducts, products } from '@/lib/catalog';
 
 describe('Collection browsing', () => {
  it('shows only women’s pieces for the women filter', () => {
-  expect(filterProducts('women')).toHaveLength(8);
+  expect(filterProducts('women')).toHaveLength(10);
   expect(filterProducts('women').every(product => product.gender === 'women')).toBe(true);
  });
  it('shows only men’s pieces for the men filter', () => {

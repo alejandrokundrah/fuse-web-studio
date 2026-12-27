@@ -247,6 +247,13 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 400; }
 .social-links .pill { font-size: 10px; padding: 10px 21px; font-weight: 400; }
 .product-dialog { max-width: 850px; padding: 0; border-radius: 28px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: none; }
 .detail-image { width: 100%; height: 100%; min-height: 550px; object-fit: cover; }
+/* Product photo gallery */
+.detail-media { position: relative; min-width: 0; }
+.detail-thumbs { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 8px; }
+.detail-thumbs button { width: 52px; height: 64px; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: var(--muted); }
+.detail-thumbs button[aria-pressed='true'] { border-color: var(--foreground); }
+.detail-thumbs img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 700px) { .detail-media .detail-image { height: 400px; } }
 .detail-content { padding: 52px 32px 32px; display: flex; flex-direction: column; gap: 19px; }
 .detail-content h2, .information-dialog h2 { font-family: var(--font-display); text-transform: uppercase; line-height: 1.12; font-size: 33px; }
 .detail-content .detail-price { font-size: 26px; }
