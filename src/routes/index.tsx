@@ -91,7 +91,7 @@ function Storefront() {
    <header className="header">
     <nav className="main-nav" aria-label="Main navigation"><a className="pill" href="#collections">COLLECTIONS</a><a className="pill" href="#about">ABOUT</a><button className="pill" onClick={() => setInfo('faq')}>FAQ</button></nav>
     <a className="wordmark" href="#" aria-label="FUSE home"><img src={fuseLogo} alt="FUSE" width={190} height={95} /><span className="brand-tagline">WEAR THE VISION</span></a>
-    <div className="header-actions"><CountrySelector /><button className="icon-button language" aria-label="Language: English" onClick={() => setInfo('language')}>EN</button><button className="icon-button" aria-label="Open menu" onClick={() => setInfo('menu')} data-testid={ready ? 'menu-ready' : 'menu-loading'}><Menu size={19} /></button><button className="icon-button cart-trigger" aria-label="Open shopping bag" onClick={openCart}><ShoppingBasket size={20} />{cartCount > 0 && <span className="cart-count" aria-label={`${cartCount} items in bag`}>{cartCount}</span>}</button></div>
+    <div className="header-actions"><CountrySelector detectedCountryCode={countryCode} /><button className="icon-button language" aria-label="Language: English" onClick={() => setInfo('language')}>EN</button><button className="icon-button" aria-label="Open menu" onClick={() => setInfo('menu')} data-testid={ready ? 'menu-ready' : 'menu-loading'}><Menu size={19} /></button><button className="icon-button cart-trigger" aria-label="Open shopping bag" onClick={openCart}><ShoppingBasket size={20} />{cartCount > 0 && <span className="cart-count" aria-label={`${cartCount} items in bag`}>{cartCount}</span>}</button></div>
    </header>
    <main>
     <section className="hero" aria-label="Wear the Vision">
