@@ -3,11 +3,11 @@ import { browseProducts, filterProducts, products } from '@/lib/catalog';
 
 describe('Collection browsing', () => {
  it('shows only women’s pieces for the women filter', () => {
-  expect(filterProducts('women')).toHaveLength(6);
+  expect(filterProducts('women')).toHaveLength(8);
   expect(filterProducts('women').every(product => product.gender !== 'men')).toBe(true);
  });
  it('shows only men’s pieces for the men filter', () => {
-  expect(filterProducts('men')).toHaveLength(4);
+  expect(filterProducts('men')).toHaveLength(6);
   expect(filterProducts('men').every(product => product.gender !== 'women')).toBe(true);
  });
  it('never repeats a photo across products', () => {

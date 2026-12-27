@@ -6,6 +6,13 @@ import bottles from '@/assets/fuse-bottles.webp';
 import tealSide from '@/assets/fuse-teal-jacket-side.webp';
 import tealFront from '@/assets/fuse-teal-jacket-front.webp';
 import tealAngle from '@/assets/fuse-teal-jacket-angle.webp';
+import packFront from '@/assets/fuse-backpack-front.webp';
+import packSide from '@/assets/fuse-backpack-side.webp';
+import packBack from '@/assets/fuse-backpack-back.webp';
+import caseAngle from '@/assets/fuse-suitcase-angle.webp';
+import caseBack from '@/assets/fuse-suitcase-back.webp';
+import caseSide from '@/assets/fuse-suitcase-side.webp';
+import bagsDuo from '@/assets/fuse-bags-duo.webp';
 import jacketFront from '@/assets/fuse-jacket-front.webp';
 import jacketBack from '@/assets/fuse-jacket-back.webp';
 import jacketSide from '@/assets/fuse-jacket-side.webp';
@@ -24,7 +31,7 @@ export type Product = {
  name: string;
  /** Only what the photos show. Add fabric, fit and care details once confirmed. */
  description: { en: string; fr: string };
- type: 'jacket' | 'top' | 'set' | 'hoodie' | 'shorts' | 'caps' | 'bottles';
+ type: 'jacket' | 'top' | 'set' | 'hoodie' | 'shorts' | 'caps' | 'bottles' | 'bags';
  image: string;
  gender: 'women' | 'men' | 'unisex';
  /** Price in US dollars. */
@@ -38,6 +45,8 @@ export type Product = {
 };
 
 export const products: Product[] = [
+ { id: 15, slug: 'transit-flap-backpack', name: 'Transit Flap Backpack', description: { en: 'A grey matte backpack with a clip-fastened flap, a zipped front pocket, side pockets, a top handle, padded shoulder straps with a chest strap and a tonal FUSE logo.', fr: 'Sac à dos gris mat à rabat avec fermeture à clip, poche avant zippée, poches latérales, poignée, bretelles rembourrées avec sangle de poitrine et logo FUSE ton sur ton.' }, type: 'bags', image: packFront, gallery: [packFront, packSide, packBack, bagsDuo], sizes: ['ONE SIZE'], gender: 'unisex', price: 45 },
+ { id: 16, slug: 'transit-spinner-suitcase', name: 'Transit Spinner Suitcase', description: { en: 'A grey matte suitcase with four double spinner wheels, a telescopic handle, a top carry handle, a zipped front pocket and a tonal FUSE logo.', fr: 'Valise grise mate à quatre roues doubles pivotantes, avec poignée télescopique, poignée de portage, poche avant zippée et logo FUSE ton sur ton.' }, type: 'bags', image: caseAngle, gallery: [caseAngle, caseBack, caseSide, bagsDuo], sizes: ['ONE SIZE'], gender: 'unisex', price: 45 },
  { id: 14, slug: 'summit-hooded-jacket', name: 'Summit Hooded Jacket', description: { en: 'A dark teal hooded pullover jacket with a relaxed, oversized shape, elasticated cuffs and a FUSE patch on the sleeve. The headband and sunglasses shown are not included.', fr: 'Veste à capuche à enfiler, bleu canard foncé, coupe ample, poignets élastiqués et écusson FUSE sur la manche. Le bandeau et les lunettes photographiés ne sont pas inclus.' }, type: 'jacket', image: tealSide, gallery: [tealSide, tealFront, tealAngle], gender: 'men', price: 45 },
  { id: 11, slug: 'horizon-zip-jacket', name: 'Horizon Zip Jacket', description: { en: 'A light blue-grey zip-up jacket with a high collar, textured panels on the sleeves, a flap across the upper back and the FUSE logo on the chest, sleeves and back.', fr: 'Veste zippée bleu-gris clair à col montant, avec empiècements texturés aux manches, rabat en haut du dos et logo FUSE sur la poitrine, les manches et le dos.' }, type: 'jacket', image: jacketFront, gallery: [jacketFront, jacketBack, jacketSide], gender: 'women', price: 45 },
  { id: 12, slug: 'horizon-mesh-cap', name: 'Horizon Mesh Cap', description: { en: 'A light blue-grey cap with perforated side panels, a curved brim and the FUSE logo on the front and side.', fr: 'Casquette bleu-gris clair à empiècements ajourés, visière courbée et logo FUSE devant et sur le côté.' }, type: 'caps', image: capFront, gallery: [capFront, capSide], sizes: ['ONE SIZE'], gender: 'women', price: 45 },
@@ -58,7 +67,7 @@ export function filterProducts(gender: string, list: Product[] = products) {
 
 const searchWords: Record<Product['type'], string> = {
  jacket: 'jacket veste', top: 'top tee shirt t-shirt', set: 'set ensemble', hoodie: 'hoodie sweat sweatshirt',
- shorts: 'shorts short', caps: 'cap casquette', bottles: 'bottle bouteille gourde',
+ shorts: 'shorts short', caps: 'cap casquette', bags: 'bag sac backpack dos suitcase luggage valise', bottles: 'bottle bouteille gourde',
 };
 const plain = (value: string) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
 
