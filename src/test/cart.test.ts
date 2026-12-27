@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { addCartLine, cartKey, cartSubtotal, restoreCart, serializeCart, updateCartQuantity } from '@/lib/cart';
 import { products, type Product } from '@/lib/catalog';
 
-const product: Product = { id: 1, slug: 'top', type: 'top', description: { en: '', fr: '' }, name: 'Top', image: '', gender: 'women', price: 45 };
+const product: Product = { id: 1, slug: 'top', type: 'top', description: { en: '', fr: '', es: '' }, name: 'Top', image: '', gender: 'women', price: 45 };
 describe('Cart preview', () => {
  it('merges the same product and size while keeping different sizes separate', () => {
   const lines = addCartLine(addCartLine(addCartLine([], product, 'M', 2), product, 'M', 1), product, 'L', 1);
