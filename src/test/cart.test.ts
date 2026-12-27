@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { addCartLine, cartKey, cartSubtotal, updateCartQuantity } from '@/lib/cart';
-import type { Product } from '@/lib/catalog';
+import { addCartLine, cartKey, cartSubtotal, restoreCart, serializeCart, updateCartQuantity } from '@/lib/cart';
+import { products, type Product } from '@/lib/catalog';
 
-const product: Product = { id: 1, name: 'Top', image: '', gender: 'women', price: 45 };
+const product: Product = { id: 1, slug: 'top', type: 'top', name: 'Top', image: '', gender: 'women', price: 45 };
 describe('Cart preview', () => {
  it('merges the same product and size while keeping different sizes separate', () => {
   const lines = addCartLine(addCartLine(addCartLine([], product, 'M', 2), product, 'M', 1), product, 'L', 1);
@@ -17,5 +17,17 @@ describe('Cart preview', () => {
   expect(addCartLine(lines, product, 'M', 2)[0]?.quantity).toBe(10);
   expect(updateCartQuantity(lines, cartKey({ product, size: 'M' }), 0)[0]?.quantity).toBe(1);
   expect(updateCartQuantity(lines, cartKey({ product, size: 'M' }), 11)[0]?.quantity).toBe(10);
+ });
+});
+
+describe('Saved bag', () => {
+ it('restores what was saved', () => {
+  const lines = addCartLine([], products[0]!, 'L', 2);
+  expect(restoreCart(serializeCart(lines))).toEqual(lines);
+ });
+ it('drops damaged or outdated entries', () => {
+  expect(restoreCart('not json')).toEqual([]);
+  expect(restoreCart('{}')).toEqual([]);
+  expect(restoreCart(JSON.stringify([null, { id: 999, size: 'M', quantity: 1 }, { id: 12, size: 'XL', quantity: 1 }]))).toEqual([]);
  });
 });

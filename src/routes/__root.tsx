@@ -11,6 +11,8 @@ import {
 import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { StoreProvider } from "../lib/store";
+import { getVisitorCountry } from "../lib/visitor-country.functions";
 
 function NotFoundComponent() {
   return (
@@ -96,6 +98,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" },
     ],
   }),
+  loader: async () => {
+    try {
+      return await getVisitorCountry();
+    } catch {
+      return { countryCode: null };
+    }
+  },
+  staleTime: Infinity,
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -122,7 +132,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <StoreProvider>
+        <Outlet />
+      </StoreProvider>
     </QueryClientProvider>
   );
 }

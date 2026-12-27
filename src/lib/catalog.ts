@@ -1,22 +1,75 @@
-import p1 from '@/assets/fuse-performance.webp';
-import p2 from '@/assets/fuse-lilac.webp';
-import p3 from '@/assets/fuse-hoodies.webp';
-import male from '@/assets/fuse-shorts.webp';
+import tee from '@/assets/fuse-performance.webp';
+import lilac from '@/assets/fuse-lilac.webp';
+import hoodies from '@/assets/fuse-hoodies.webp';
+import shorts from '@/assets/fuse-shorts.webp';
+import bottles from '@/assets/fuse-bottles.webp';
 import jacketFront from '@/assets/fuse-jacket-front.webp';
 import jacketBack from '@/assets/fuse-jacket-back.webp';
 import jacketSide from '@/assets/fuse-jacket-side.webp';
 import capFront from '@/assets/fuse-cap-front.webp';
 import capSide from '@/assets/fuse-cap-side.webp';
 
-export type Product = { id: number; name: string; image: string; gender: 'women' | 'men' | 'unisex'; price: number; gallery?: string[]; sizes?: string[] };
+export const accessoryCategories = ['caps', 'bottles', 'belts', 'bags', 'watches'] as const;
+export const categories = ['sale', 'bestsellers', 'sets', ...accessoryCategories] as const;
+export const sorts = ['featured', 'price-asc', 'price-desc', 'name'] as const;
+export type Category = (typeof categories)[number];
+export type Sort = (typeof sorts)[number];
+
+export type Product = {
+ id: number;
+ slug: string;
+ name: string;
+ type: 'jacket' | 'top' | 'set' | 'hoodie' | 'shorts' | 'caps' | 'bottles';
+ image: string;
+ gender: 'women' | 'men' | 'unisex';
+ /** Price in US dollars. */
+ price: number;
+ /** Set a lower price to list the product under Sale. */
+ salePrice?: number;
+ /** Set to true to list the product under Bestsellers. */
+ bestseller?: boolean;
+ gallery?: string[];
+ sizes?: string[];
+};
+
 export const products: Product[] = [
- { id: 11, name: 'Horizon Zip Jacket', image: jacketFront, gallery: [jacketFront, jacketBack, jacketSide], gender: 'women', price: 45 },
- { id: 12, name: 'Horizon Mesh Cap', image: capFront, gallery: [capFront, capSide], sizes: ['ONE SIZE'], gender: 'women', price: 45 },
- { id: 1, name: 'Pulse Performance Tee', image: p1, gender: 'women', price: 45 },
- { id: 2, name: 'Bloom Seamless Set', image: p2, gender: 'women', price: 45 },
- { id: 3, name: 'Vision Oversized Hoodie', image: p3, gender: 'unisex', price: 45 },
- { id: 9, name: 'Stride Training Shorts', image: male, gender: 'men', price: 45 },
+ { id: 11, slug: 'horizon-zip-jacket', name: 'Horizon Zip Jacket', type: 'jacket', image: jacketFront, gallery: [jacketFront, jacketBack, jacketSide], gender: 'women', price: 45 },
+ { id: 12, slug: 'horizon-mesh-cap', name: 'Horizon Mesh Cap', type: 'caps', image: capFront, gallery: [capFront, capSide], sizes: ['ONE SIZE'], gender: 'women', price: 45 },
+ { id: 1, slug: 'pulse-performance-tee', name: 'Pulse Performance Tee', type: 'top', image: tee, gender: 'women', price: 45 },
+ { id: 2, slug: 'bloom-seamless-set', name: 'Bloom Seamless Set', type: 'set', image: lilac, gender: 'women', price: 45 },
+ { id: 3, slug: 'vision-oversized-hoodie', name: 'Vision Oversized Hoodie', type: 'hoodie', image: hoodies, gender: 'unisex', price: 45 },
+ { id: 9, slug: 'stride-training-shorts', name: 'Stride Training Shorts', type: 'shorts', image: shorts, gender: 'men', price: 45 },
+ { id: 13, slug: 'trail-bottle', name: 'Trail Bottle', type: 'bottles', image: bottles, sizes: ['ONE SIZE'], gender: 'unisex', price: 45 },
 ];
-export function filterProducts(gender: string) {
- return gender === 'men' || gender === 'women' ? products.filter(product => product.gender === gender || product.gender === 'unisex') : products;
+
+export const unitPrice = (product: Product) => product.salePrice ?? product.price;
+export const sizesFor = (product: Product) => product.sizes ?? ['XS', 'S', 'M', 'L', 'XL'];
+export const defaultSize = (product: Product) => product.sizes?.[0] ?? 'M';
+
+export function filterProducts(gender: string, list: Product[] = products) {
+ return gender === 'men' || gender === 'women' ? list.filter(product => product.gender === gender || product.gender === 'unisex') : list;
+}
+
+const searchWords: Record<Product['type'], string> = {
+ jacket: 'jacket veste', top: 'top tee shirt t-shirt', set: 'set ensemble', hoodie: 'hoodie sweat sweatshirt',
+ shorts: 'shorts short', caps: 'cap casquette', bottles: 'bottle bouteille gourde',
+};
+const plain = (value: string) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
+
+export type Query = { collection?: string | undefined; category?: Category | undefined; q?: string | undefined; sort?: Sort | undefined };
+
+export function browseProducts({ collection = 'all', category, q = '', sort = 'featured' }: Query, list: Product[] = products) {
+ const words = plain(q).split(/\s+/).filter(Boolean);
+ const found = filterProducts(collection, list).filter(product => {
+  if (category === 'sale' && product.salePrice === undefined) return false;
+  if (category === 'bestsellers' && !product.bestseller) return false;
+  if (category === 'sets' && product.type !== 'set') return false;
+  if (category && !['sale', 'bestsellers', 'sets'].includes(category) && product.type !== category) return false;
+  const text = plain(`${product.name} ${searchWords[product.type]}`);
+  return words.every(word => text.includes(word));
+ });
+ if (sort === 'price-asc') return [...found].sort((a, b) => unitPrice(a) - unitPrice(b));
+ if (sort === 'price-desc') return [...found].sort((a, b) => unitPrice(b) - unitPrice(a));
+ if (sort === 'name') return [...found].sort((a, b) => a.name.localeCompare(b.name));
+ return found;
 }
