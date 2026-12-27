@@ -10,12 +10,12 @@ import capSide from '@/assets/fuse-cap-side.webp';
 
 export type Product = { id: number; name: string; image: string; gender: 'women' | 'men' | 'unisex'; price: number; gallery?: string[]; sizes?: string[] };
 export const products: Product[] = [
- { id: 11, name: 'Performance zip jacket', image: jacketFront, gallery: [jacketFront, jacketBack, jacketSide], gender: 'women', price: 45 },
- { id: 12, name: 'Performance mesh cap', image: capFront, gallery: [capFront, capSide], sizes: ['ONE SIZE'], gender: 'women', price: 45 },
- { id: 1, name: 'Signature performance top', image: p1, gender: 'women', price: 45 },
- { id: 2, name: 'Lilac active set', image: p2, gender: 'women', price: 45 },
- { id: 3, name: 'Everyday oversized hoodie', image: p3, gender: 'unisex', price: 45 },
- { id: 9, name: 'Men’s training shorts', image: male, gender: 'men', price: 45 },
+ { id: 11, name: 'Horizon Zip Jacket', image: jacketFront, gallery: [jacketFront, jacketBack, jacketSide], gender: 'women', price: 45 },
+ { id: 12, name: 'Horizon Mesh Cap', image: capFront, gallery: [capFront, capSide], sizes: ['ONE SIZE'], gender: 'women', price: 45 },
+ { id: 1, name: 'Pulse Performance Tee', image: p1, gender: 'women', price: 45 },
+ { id: 2, name: 'Bloom Seamless Set', image: p2, gender: 'women', price: 45 },
+ { id: 3, name: 'Vision Oversized Hoodie', image: p3, gender: 'unisex', price: 45 },
+ { id: 9, name: 'Stride Training Shorts', image: male, gender: 'men', price: 45 },
 ];
 export function filterProducts(gender: string) {
  return gender === 'men' || gender === 'women' ? products.filter(product => product.gender === gender || product.gender === 'unisex') : products;
