@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { countries, countryFlag, searchCountries } from '@/lib/countries';
+import { countryFlagImages } from '@/lib/country-flag-assets';
 
 describe('Country selection', () => {
+ it('has actual SVG artwork for every selectable country', () => {
+  expect(countries.filter(country => !countryFlagImages[country.code])).toEqual([]);
+  expect(Object.keys(countryFlagImages)).toHaveLength(250);
+ });
  it('includes every ISO country and territory plus Kosovo with unique codes', () => {
   expect(countries).toHaveLength(250);
   expect(new Set(countries.map(country => country.code)).size).toBe(250);

@@ -362,7 +362,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 400; }
 /* FUSE identity: original supplied mark and brand photography. */
 .cart-trigger { position: relative; }
 .country-trigger { flex-shrink: 0; }
-.country-flag { font-size: 23px; line-height: 1.2; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; }
+.country-flag { display: block; width: 28px; height: 21px; object-fit: contain; flex-shrink: 0; border-radius: 2px; }
 .country-dialog { overflow: hidden; display: flex; flex-direction: column; }
 .country-list { min-height: 120px; max-height: 45dvh; overflow-y: auto; overscroll-behavior: contain; }
 .country-option { width: 100%; min-height: 48px; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: none; border-radius: 10px; text-align: left; background: transparent; font-size: 13px; }
