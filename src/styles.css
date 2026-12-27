@@ -485,3 +485,5 @@ a.contact-tile:hover .arrow-circle { background: var(--foreground); color: var(-
  .main-nav { gap: 4px; }
  .main-nav .pill { padding: 10px 9px; font-size: 10px; }
 }
+/* Phones: the logo lines up with the page content on the left. */
+@media (max-width: 700px) { .header .wordmark { justify-self: start; margin-left: -13px; } }
