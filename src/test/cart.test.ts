@@ -22,7 +22,7 @@ describe('Cart preview', () => {
 
 describe('Saved bag', () => {
  it('restores what was saved', () => {
-  const lines = addCartLine([], products[0]!, 'L', 2);
+  const lines = addCartLine([], products.find(item => item.id === 11)!, 'L', 2);
   expect(restoreCart(serializeCart(lines))).toEqual(lines);
  });
  it('drops damaged or outdated entries', () => {

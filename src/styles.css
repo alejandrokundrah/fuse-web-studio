@@ -447,3 +447,5 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 400; }
 .info-page table { width: 100%; border-collapse: collapse; }
 .info-page th, .info-page td { border-bottom: 1px solid var(--border); padding: 10px; text-align: left; }
 .size-guide-link { font-size: 12px; text-decoration: underline; align-self: flex-start; }
+/* Bags are shown whole, so handles and wheels are never cropped. */
+.product-page .detail-image.is-contained { object-fit: contain; object-position: center; background: #e2e2e2; }
