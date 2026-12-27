@@ -4,11 +4,11 @@
  */
 export const contact = {
  businessName: '',
- email: '',
+ email: 'fusebrand@gmail.com',
  /** Include the country code, e.g. +221 … */
- phone: '',
+ phone: '+221 76 955 48 29',
  whatsapp: '',
- address: '',
+ address: 'Dakar, Senegal',
 };
 
 type SizeRow = { size: string; chest: string; waist: string; hips: string };
