@@ -1,0 +1,29 @@
+import { useState } from 'react';
+import { Globe, Check } from 'lucide-react';
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { countryFlag, searchCountries, type Country } from '@/lib/countries';
+
+export function CountrySelector() {
+ const [open, setOpen] = useState(false);
+ const [query, setQuery] = useState('');
+ const [selected, setSelected] = useState<Country | null>(null);
+ const results = searchCountries(query);
+ return <>
+  <button className="icon-button country-trigger" aria-label={selected ? `Choose country: ${selected.name}` : 'Choose country'} title={selected?.name ?? 'Choose country'} onClick={() => { setQuery(''); setOpen(true); }}>
+   {selected ? <span className="country-flag" aria-hidden="true">{countryFlag(selected.code)}</span> : <Globe size={19} />}
+  </button>
+  <Dialog open={open} onOpenChange={setOpen}><DialogContent className="information-dialog country-dialog">
+   <DialogTitle>Choose your country</DialogTitle>
+   <DialogDescription>Choose from all countries and territories. This selection does not confirm shipping availability or change the website language.</DialogDescription>
+   <Input aria-label="Search countries" placeholder="Search country or country code" value={query} onChange={event => setQuery(event.target.value)} />
+   <p className="showcase-note" role="status">{results.length} countries and territories</p>
+   <div className="country-list" role="group" aria-label="Countries and territories">
+    {results.map(country => <button key={country.code} className={`country-option${selected?.code === country.code ? ' selected' : ''}`} aria-label={country.name} aria-pressed={selected?.code === country.code} onClick={() => { setSelected(country); setOpen(false); }}>
+     <span className="country-flag" aria-hidden="true">{countryFlag(country.code)}</span><span>{country.name}</span><span className="country-code">{country.code}</span>{selected?.code === country.code && <Check size={16} aria-hidden="true" />}
+    </button>)}
+    {results.length === 0 && <p className="showcase-note">No countries found. Try another name or a two-letter country code.</p>}
+   </div>
+  </DialogContent></Dialog>
+ </>;
+}
