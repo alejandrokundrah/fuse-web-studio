@@ -13,7 +13,7 @@ export const Route = createFileRoute('/products/$slug')({
  head: ({ params }) => {
   const product = products.find(candidate => candidate.slug === params.slug);
   const title = product ? `${product.name} — FUSE` : 'FUSE';
-  const description = product ? `${product.name} from FUSE. Wear the Vision.` : 'FUSE — Wear the Vision.';
+  const description = product ? product.description.en : 'FUSE — Wear the Vision.';
   return { meta: [{ title }, { name: 'description', content: description }, { property: 'og:title', content: title }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }] };
  },
  notFoundComponent: MissingProduct,
@@ -34,7 +34,7 @@ function ProductPage() {
 }
 
 function Detail({ product }: { product: Product }) {
- const { t, price, add } = useStore();
+ const { t, price, add, language } = useStore();
  const [photo, setPhoto] = useState(product.image);
  const [size, setSize] = useState(defaultSize(product));
  const [quantity, setQuantity] = useState(1);
@@ -52,7 +52,7 @@ function Detail({ product }: { product: Product }) {
   <p className="back-link"><Link to="/" search={{ collection: 'all' }} hash="collections">← {t('Back to the collection')}</Link></p>
   <article className="product-page">
    <div className="detail-media"><img className="detail-image" src={photo} alt={product.name} />{product.gallery && <div className="detail-thumbs" role="group" aria-label={t('Product photos')}>{product.gallery.map((src, index) => <button key={src} aria-label={`${t('Show photo')} ${index + 1}`} aria-pressed={photo === src} onClick={() => setPhoto(src)}><img src={src} alt="" /></button>)}</div>}</div>
-   <div className="detail-content"><span className="eyebrow">{t('FUSE COLLECTION')}</span><h1>{product.name}</h1><p className="showcase-note">{t('Explore FUSE activewear and everyday style in our collection showcase.')}</p><div className="detail-price">{product.salePrice !== undefined && <s>{price(product.price)} </s>}{price(unitPrice(product))}</div><span className="field-label">{t('EXPLORE A SIZE')}</span><div className="size-options">{sizesFor(product).map(value => <button className={`pill ${size === value ? 'is-active' : ''}`} aria-pressed={size === value} key={value} onClick={() => setSize(value)}>{t(value)}</button>)}</div><div className="quantity-row"><span className="field-label">{t('QUANTITY')}</span><div><button aria-label={t('Decrease quantity')} disabled={quantity === 1} onClick={() => setQuantity(q => Math.max(1, q - 1))}><Minus size={16} /></button><output aria-label={t('Quantity')}>{quantity}</output><button aria-label={t('Increase quantity')} disabled={quantity === 10} onClick={() => setQuantity(q => Math.min(10, q + 1))}><Plus size={16} /></button></div></div><p className="availability"><Check size={15} /> {t('COLLECTION SHOWCASE')}</p><p className="showcase-note">{t('Preview only: prices, sizes, and stock are not confirmed. Checkout is not connected.')}</p><button className="shop-button" onClick={() => add(product, size, quantity)}>{t('ADD TO PREVIEW BAG')}<Arrow small /></button><button className="pill share-button" onClick={() => void share()}><Share2 size={14} aria-hidden="true" /> {t('Share this product')}</button><p className="showcase-note" role="status">{shared}</p></div>
+   <div className="detail-content"><span className="eyebrow">{t('FUSE COLLECTION')}</span><h1>{product.name}</h1><p className="showcase-note">{product.description[language]}</p><div className="detail-price">{product.salePrice !== undefined && <s>{price(product.price)} </s>}{price(unitPrice(product))}</div><span className="field-label">{t('EXPLORE A SIZE')}</span><div className="size-options">{sizesFor(product).map(value => <button className={`pill ${size === value ? 'is-active' : ''}`} aria-pressed={size === value} key={value} onClick={() => setSize(value)}>{t(value)}</button>)}</div>{!product.sizes && <Link className="size-guide-link" to="/info/$page" params={{ page: 'size-guide' }}>{t('Size guide')}</Link>}<div className="quantity-row"><span className="field-label">{t('QUANTITY')}</span><div><button aria-label={t('Decrease quantity')} disabled={quantity === 1} onClick={() => setQuantity(q => Math.max(1, q - 1))}><Minus size={16} /></button><output aria-label={t('Quantity')}>{quantity}</output><button aria-label={t('Increase quantity')} disabled={quantity === 10} onClick={() => setQuantity(q => Math.min(10, q + 1))}><Plus size={16} /></button></div></div><p className="availability"><Check size={15} /> {t('COLLECTION SHOWCASE')}</p><p className="showcase-note">{t('Preview only: prices, sizes, and stock are not confirmed. Checkout is not connected.')}</p><button className="shop-button" onClick={() => add(product, size, quantity)}>{t('ADD TO PREVIEW BAG')}<Arrow small /></button><button className="pill share-button" onClick={() => void share()}><Share2 size={14} aria-hidden="true" /> {t('Share this product')}</button><p className="showcase-note" role="status">{shared}</p></div>
   </article>
  </>;
 }
