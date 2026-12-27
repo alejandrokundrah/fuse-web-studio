@@ -35,7 +35,7 @@ export function Shell({ children }: { children: (openInfo: (key: string) => void
   <div className="announcement">{t('FUSE — WEAR THE VISION. MOVE WITH PURPOSE. MAKE IT YOURS.')}</div>
   <div className="page-shell">
    <header className="header">
-    <nav className="main-nav" aria-label={t('Main navigation')}><Link className="pill" to="/" hash="collections" search={prev => ({ ...prev, collection: prev.collection ?? 'women' })}>{t('COLLECTIONS')}</Link><Link className="pill" to="/" hash="about" search={prev => ({ ...prev, collection: prev.collection ?? 'women' })}>{t('ABOUT')}</Link><button className="pill" onClick={() => setInfo('faq')}>{t('FAQ')}</button></nav>
+    <nav className="main-nav" aria-label={t('Main navigation')}><Link className="pill" to="/" hash="collections" search={prev => ({ ...prev, collection: prev.collection ?? 'women' })}>{t('COLLECTIONS')}</Link><Link className="pill" to="/" hash="about" search={prev => ({ ...prev, collection: prev.collection ?? 'women' })}>{t('ABOUT')}</Link><button className="pill" onClick={() => setInfo('faq')}>{t('FAQ')}</button><Link className="pill" activeProps={{ className: 'is-active' }} to="/info/$page" params={{ page: 'contact' }}>{t('CONTACT')}</Link></nav>
     {logo('wordmark')}
     <div className="header-actions"><CountrySelector /><button className="icon-button language" aria-label={t('Language and currency')} onClick={() => setInfo('language')}>{store.language.toUpperCase()}</button><button className="icon-button" aria-label={t('Open menu')} onClick={() => setInfo('menu')} data-testid={store.ready ? 'menu-ready' : 'menu-loading'}><Menu size={19} /></button><button className="icon-button cart-trigger" aria-label={t('Open shopping bag')} onClick={() => setCartOpen(true)}><ShoppingBasket size={20} />{cartCount > 0 && <span className="cart-count" aria-label={`${cartCount} ${t('items in bag')}`}>{cartCount}</span>}</button></div>
    </header>
@@ -75,7 +75,7 @@ export function Shell({ children }: { children: (openInfo: (key: string) => void
     <span className="field-label">{t('Currency')}</span><div className="size-options" role="group" aria-label={t('Currency')}>{[...new Set<string>([store.localCurrency, ...currencies])].map(value => <button key={value} className={`pill ${store.currency === value ? 'is-active' : ''}`} aria-pressed={store.currency === value} onClick={() => store.setCurrency(value)}>{value === 'XOF' ? 'CFA (XOF)' : value}</button>)}</div>
     <p className="showcase-note"><a href="https://www.exchangerate-api.com" target="_blank" rel="noreferrer">Rates By Exchange Rate API</a></p>
    </>}
-   {info === 'menu' && <nav className="dialog-nav" aria-label={t('Explore navigation')}>{[['Collections', 'collections'], ['About us', 'about'], ['Summer trends', 'summer']].map(([label = '', id = '']) => <Link key={id} to="/" hash={id} search={{ collection: 'women' }} onClick={() => setInfo(null)}>{t(label)}<Arrow /></Link>)}<button onClick={() => setInfo('faq')}>{t('FAQ')}<Arrow /></button></nav>}
+   {info === 'menu' && <nav className="dialog-nav" aria-label={t('Explore navigation')}>{[['Collections', 'collections'], ['About us', 'about'], ['Summer trends', 'summer']].map(([label = '', id = '']) => <Link key={id} to="/" hash={id} search={{ collection: 'women' }} onClick={() => setInfo(null)}>{t(label)}<Arrow /></Link>)}<button onClick={() => setInfo('faq')}>{t('FAQ')}<Arrow /></button><Link to="/info/$page" params={{ page: 'contact' }} onClick={() => setInfo(null)}>{t('Contact us')}<Arrow /></Link></nav>}
   </DialogContent></Dialog>
  </>;
 }
