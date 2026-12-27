@@ -6,6 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/compone
 import { filterProducts, type Product } from '@/lib/catalog';
 import { addCartLine, cartKey, cartSubtotal, updateCartQuantity, type CartLine } from '@/lib/cart';
 import { CountrySelector } from '@/components/country-selector';
+import { getVisitorCountry } from '@/lib/visitor-country.functions';
 import heroLeft from '@/assets/fuse-hoodies.asset.json';
 import heroRight from '@/assets/fuse-performance.asset.json';
 import women from '@/assets/fuse-lilac.asset.json';
@@ -21,6 +22,12 @@ import fuseLogo from '@/assets/fuse-logo-transparent.asset.json';
 
 export const Route = createFileRoute('/')({
  validateSearch: z.object({ collection: z.string().default('women').catch('women') }),
+ loader: async () => {
+  try { return await getVisitorCountry(); }
+  catch { return { countryCode: null }; }
+ },
+ errorComponent: () => <p>We couldn’t load FUSE. Please refresh the page.</p>,
+ notFoundComponent: () => <p>This page could not be found.</p>,
  head: () => ({ meta: [
   { title: 'FUSE — Wear the Vision' },
   { name: 'description', content: 'FUSE — Wear the Vision. Explore activewear, everyday layers, and essentials made to move with you.' },
@@ -55,6 +62,7 @@ const information: Record<string, { title: string; text: string }> = {
 };
 
 function Storefront() {
+ const { countryCode } = Route.useLoaderData();
  const { collection } = Route.useSearch();
  const navigate = Route.useNavigate();
  const active = collection === 'men' || collection === 'all' ? collection : 'women';
