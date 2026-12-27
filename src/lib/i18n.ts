@@ -51,5 +51,4 @@ export const fr: Record<string, string> = {
  'Business name': 'Raison sociale', 'Email': 'E-mail', 'Phone': 'Téléphone', 'WhatsApp': 'WhatsApp', 'Address': 'Adresse',
  'Official contact details have not been published yet.': 'Les coordonnées officielles ne sont pas encore publiées.',
  'Chest (cm)': 'Poitrine (cm)', 'Waist (cm)': 'Taille (cm)', 'Hips (cm)': 'Hanches (cm)',
- 'The measurements for each size have not been published yet.': 'Les mesures de chaque taille ne sont pas encore publiées.',
 };

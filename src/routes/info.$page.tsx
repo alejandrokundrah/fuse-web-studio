@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
-import { contact, sizeChart } from '@/lib/site-info';
+import { contact, sizeCharts } from '@/lib/site-info';
 import { pageIds, pages, type PageId } from '@/lib/pages';
 import { useStore } from '@/lib/store';
 import { Shell } from '@/components/shell';
@@ -29,8 +29,9 @@ function Content({ id }: { id: PageId }) {
   {id === 'contact' && (details.length
    ? <dl>{details.map(([label = '', value]) => <div key={label}><dt>{t(label)}</dt><dd>{value}</dd></div>)}</dl>
    : <p>{t('Official contact details have not been published yet.')}</p>)}
-  {id === 'size-guide' && (sizeChart.length
-   ? <table><thead><tr>{['Size', 'Chest (cm)', 'Waist (cm)', 'Hips (cm)'].map(label => <th key={label} scope="col">{t(label)}</th>)}</tr></thead><tbody>{sizeChart.map(row => <tr key={row.size}><th scope="row">{row.size}</th><td>{row.chest}</td><td>{row.waist}</td><td>{row.hips}</td></tr>)}</tbody></table>
-   : <p>{t('The measurements for each size have not been published yet.')}</p>)}
+  {id === 'size-guide' && ([['WOMEN', sizeCharts.women], ['MEN', sizeCharts.men]] as const).map(([label, rows]) => <section key={label}>
+   <h2>{t(label)}</h2>
+   <table><thead><tr>{['Size', 'Chest (cm)', 'Waist (cm)', 'Hips (cm)'].map(column => <th key={column} scope="col">{t(column)}</th>)}</tr></thead><tbody>{rows.map(row => <tr key={row.size}><th scope="row">{row.size}</th><td>{row.chest}</td><td>{row.waist}</td><td>{row.hips}</td></tr>)}</tbody></table>
+  </section>)}
  </article>;
 }
