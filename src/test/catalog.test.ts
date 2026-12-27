@@ -7,7 +7,7 @@ describe('Collection browsing', () => {
   expect(filterProducts('women').every(product => product.gender !== 'men')).toBe(true);
  });
  it('shows only men’s pieces for the men filter', () => {
-  expect(filterProducts('men')).toHaveLength(3);
+  expect(filterProducts('men')).toHaveLength(4);
   expect(filterProducts('men').every(product => product.gender !== 'women')).toBe(true);
  });
  it('never repeats a photo across products', () => {
