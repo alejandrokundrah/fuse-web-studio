@@ -1,12 +1,10 @@
-import { createFileRoute, getRouteApi, Link, notFound } from '@tanstack/react-router';
+import { createFileRoute, Link, notFound } from '@tanstack/react-router';
 import { useState } from 'react';
 import { Check, Minus, Plus, Share2 } from 'lucide-react';
 import { defaultSize, products, sizesFor, unitPrice, type Product } from '@/lib/catalog';
 import { useStore } from '@/lib/store';
 import { Shell } from '@/components/shell';
 import { Arrow } from '@/components/arrow';
-
-const root = getRouteApi('__root__');
 
 export const Route = createFileRoute('/products/$slug')({
  loader: ({ params }) => {
@@ -23,18 +21,16 @@ export const Route = createFileRoute('/products/$slug')({
 });
 
 function MissingProduct() {
- const { countryCode } = root.useLoaderData();
  const { t } = useStore();
- return <Shell countryCode={countryCode}>{() => <div className="shop-empty"><p>{t('This product could not be found.')}</p><Link className="pill is-active" to="/" search={{ collection: 'all' }} hash="collections">{t('Back to the collection')}</Link></div>}</Shell>;
+ return <Shell>{() => <div className="shop-empty"><p>{t('This product could not be found.')}</p><Link className="pill is-active" to="/" search={{ collection: 'all' }} hash="collections">{t('Back to the collection')}</Link></div>}</Shell>;
 }
 
 function ProductPage() {
  const { slug } = Route.useParams();
- const { countryCode } = root.useLoaderData();
  const product = products.find(candidate => candidate.slug === slug);
  if (!product) return <MissingProduct />;
  // The key resets the chosen photo, size and quantity when moving between products.
- return <Shell countryCode={countryCode}>{() => <Detail key={product.id} product={product} />}</Shell>;
+ return <Shell>{() => <Detail key={product.id} product={product} />}</Shell>;
 }
 
 function Detail({ product }: { product: Product }) {

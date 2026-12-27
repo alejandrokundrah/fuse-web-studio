@@ -1,21 +1,32 @@
+import countryToCurrency from 'country-to-currency';
+
+/** Currencies every visitor can pick, besides the one used in their country. */
 export const currencies = ['USD', 'EUR', 'XOF'] as const;
-export type Currency = (typeof currencies)[number];
+/** An ISO 4217 code such as 'USD' or 'JPY'. */
+export type Currency = string;
 export type Language = 'en' | 'fr';
+/** Units of each currency per US dollar. */
+export type Rates = Record<string, number>;
 
-/** CFA francs per US dollar (xe.com mid-market rate). Update before relying on it. */
-export const XOF_PER_USD = 612.69;
-export const RATE_DATE = '2026-12-27';
-/** The CFA franc is pegged to the euro. */
-const XOF_PER_EUR = 655.957;
+/** Used only when live rates cannot be loaded. The CFA franc is pegged to the euro. */
+export const FALLBACK_RATES: Rates = { USD: 1, XOF: 612.69, EUR: 612.69 / 655.957 };
 
-export function convert(usd: number, currency: Currency) {
- if (currency === 'XOF') return Math.round(usd * XOF_PER_USD);
- if (currency === 'EUR') return Math.round((usd * XOF_PER_USD / XOF_PER_EUR) * 100) / 100;
- return usd;
+/** The currency of a country, or US dollars when we have no rate for it. */
+export function currencyForCountry(countryCode: string | null, rates: Rates): Currency {
+ const currency = (countryToCurrency as Record<string, string | undefined>)[countryCode ?? ''];
+ return currency && rates[currency] ? currency : 'USD';
+}
+
+export function convert(usd: number, currency: Currency, rates: Rates) {
+ const { maximumFractionDigits = 2 } = new Intl.NumberFormat('en-US', { style: 'currency', currency }).resolvedOptions();
+ const factor = 10 ** maximumFractionDigits;
+ return Math.round(usd * (rates[currency] ?? 1) * factor) / factor;
 }
 export function formatAmount(amount: number, currency: Currency, language: Language) {
+ // A bare "$" or "£" is shared by many currencies, so only the three main ones use the short symbol.
+ const short = (currencies as readonly string[]).includes(currency);
  return new Intl.NumberFormat(language === 'fr' ? 'fr-FR' : 'en-US', {
-  style: 'currency', currency, currencyDisplay: 'narrowSymbol',
-  minimumFractionDigits: Number.isInteger(amount) ? 0 : 2, maximumFractionDigits: currency === 'XOF' ? 0 : 2,
+  style: 'currency', currency, currencyDisplay: short ? 'narrowSymbol' : 'symbol',
+  ...(Number.isInteger(amount) ? { minimumFractionDigits: 0 } : {}),
  }).format(amount);
 }

@@ -1,4 +1,4 @@
-import { createFileRoute, getRouteApi, Link } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { z } from 'zod';
 import { browseProducts, categories, sorts, unitPrice, type Sort } from '@/lib/catalog';
 import { useStore } from '@/lib/store';
@@ -16,7 +16,6 @@ import blue from '@/assets/fuse-hoodies.webp';
 import green from '@/assets/fuse-performance.webp';
 import casual from '@/assets/fuse-bottles.webp';
 
-const root = getRouteApi('__root__');
 const sortLabels: Record<Sort, string> = { featured: 'Featured', 'price-asc': 'Price: low to high', 'price-desc': 'Price: high to low', name: 'Name' };
 
 export const Route = createFileRoute('/')({
@@ -43,7 +42,6 @@ function SectionHeading({ label, children, id }: { label: string; children: Reac
  return <div className="section-heading" id={id}><span className="eyebrow">{label}</span><h2>{children}</h2></div>;
 }
 function Storefront() {
- const { countryCode } = root.useLoaderData();
  const { collection, category, q, sort } = Route.useSearch();
  const navigate = Route.useNavigate();
  const { t, price } = useStore();
@@ -56,7 +54,7 @@ function Storefront() {
   update({ collection: value, category: undefined, q: undefined });
   if (scroll) document.getElementById('collections')?.scrollIntoView({ behavior: 'smooth' });
  };
- return <Shell countryCode={countryCode}>{openInfo => <>
+ return <Shell>{openInfo => <>
     <section className="hero" aria-label="Wear the Vision">
      <div className="hero-photo hero-left"><img src={heroLeft} alt="FUSE oversized hoodies in soft grey" fetchPriority="high" width={1521} height={1920} /></div>
      <div className="hero-photo hero-right"><img src={heroRight} alt="FUSE black performance top with the signature logo" fetchPriority="high" width={1464} height={1920} /></div>

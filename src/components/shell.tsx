@@ -3,7 +3,7 @@ import { useState, type ReactNode } from 'react';
 import { Menu, ShoppingBasket, Minus, Plus } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { cartKey } from '@/lib/cart';
-import { currencies, RATE_DATE } from '@/lib/money';
+import { currencies } from '@/lib/money';
 import { accessoryCategories, type Category } from '@/lib/catalog';
 import { useStore } from '@/lib/store';
 import { CountrySelector } from '@/components/country-selector';
@@ -24,7 +24,7 @@ const information: Record<string, { title: string; text: string }> = {
  social: { title: 'Stay connected', text: 'Official social profile links have not yet been provided. Explore the latest looks in our summer collection.' },
 };
 
-export function Shell({ countryCode, children }: { countryCode: string | null; children: (openInfo: (key: string) => void) => ReactNode }) {
+export function Shell({ children }: { children: (openInfo: (key: string) => void) => ReactNode }) {
  const store = useStore();
  const { t, cart, cartOpen, setCartOpen } = store;
  const [info, setInfo] = useState<string | null>(null);
@@ -39,7 +39,7 @@ export function Shell({ countryCode, children }: { countryCode: string | null; c
    <header className="header">
     <nav className="main-nav" aria-label={t('Main navigation')}><Link className="pill" to="/" hash="collections" search={prev => ({ ...prev, collection: prev.collection ?? 'women' })}>{t('COLLECTIONS')}</Link><Link className="pill" to="/" hash="about" search={prev => ({ ...prev, collection: prev.collection ?? 'women' })}>{t('ABOUT')}</Link><button className="pill" onClick={() => setInfo('faq')}>{t('FAQ')}</button></nav>
     {logo('wordmark')}
-    <div className="header-actions"><CountrySelector detectedCountryCode={countryCode} /><button className="icon-button language" aria-label={t('Language and currency')} onClick={() => setInfo('language')}>{store.language.toUpperCase()}</button><button className="icon-button" aria-label={t('Open menu')} onClick={() => setInfo('menu')} data-testid={store.ready ? 'menu-ready' : 'menu-loading'}><Menu size={19} /></button><button className="icon-button cart-trigger" aria-label={t('Open shopping bag')} onClick={() => setCartOpen(true)}><ShoppingBasket size={20} />{cartCount > 0 && <span className="cart-count" aria-label={`${cartCount} ${t('items in bag')}`}>{cartCount}</span>}</button></div>
+    <div className="header-actions"><CountrySelector /><button className="icon-button language" aria-label={t('Language and currency')} onClick={() => setInfo('language')}>{store.language.toUpperCase()}</button><button className="icon-button" aria-label={t('Open menu')} onClick={() => setInfo('menu')} data-testid={store.ready ? 'menu-ready' : 'menu-loading'}><Menu size={19} /></button><button className="icon-button cart-trigger" aria-label={t('Open shopping bag')} onClick={() => setCartOpen(true)}><ShoppingBasket size={20} />{cartCount > 0 && <span className="cart-count" aria-label={`${cartCount} ${t('items in bag')}`}>{cartCount}</span>}</button></div>
    </header>
    <main>{children(setInfo)}</main>
    <footer>
@@ -70,11 +70,12 @@ export function Shell({ countryCode, children }: { countryCode: string | null; c
   </DialogContent></Dialog>
   <Dialog open={info !== null} onOpenChange={open => { if (!open) setInfo(null); }}><DialogContent className="information-dialog">
    <DialogTitle>{t(info === 'faq' ? 'Frequently asked questions' : info === 'menu' ? 'Explore FUSE' : info === 'language' ? 'Language and currency' : currentInfo?.title ?? 'FUSE')}</DialogTitle>
-   <DialogDescription>{info === 'language' ? `${t('Euro and CFA prices are approximate conversions from US dollars, at the rate of')} ${RATE_DATE}.` : t(info === 'faq' ? 'A few things to know about our collection showcase.' : info === 'menu' ? 'Find your everyday comfort.' : currentInfo?.text ?? '')}</DialogDescription>
+   <DialogDescription>{info === 'language' ? t('Prices in other currencies are approximate conversions from US dollars.') : t(info === 'faq' ? 'A few things to know about our collection showcase.' : info === 'menu' ? 'Find your everyday comfort.' : currentInfo?.text ?? '')}</DialogDescription>
    {info === 'faq' && <div className="faq-list">{faqItems.map(([question, answer]) => <details key={question}><summary>{t(question)}<Plus size={17} /></summary><p>{t(answer)}</p></details>)}</div>}
    {info === 'language' && <>
     <span className="field-label">{t('Language')}</span><div className="size-options" role="group" aria-label={t('Language')}>{([['en', 'English'], ['fr', 'Français']] as const).map(([value, label]) => <button key={value} className={`pill ${store.language === value ? 'is-active' : ''}`} aria-pressed={store.language === value} onClick={() => store.setLanguage(value)}>{label}</button>)}</div>
-    <span className="field-label">{t('Currency')}</span><div className="size-options" role="group" aria-label={t('Currency')}>{currencies.map(value => <button key={value} className={`pill ${store.currency === value ? 'is-active' : ''}`} aria-pressed={store.currency === value} onClick={() => store.setCurrency(value)}>{value === 'XOF' ? 'CFA (XOF)' : value}</button>)}</div>
+    <span className="field-label">{t('Currency')}</span><div className="size-options" role="group" aria-label={t('Currency')}>{[...new Set<string>([store.localCurrency, ...currencies])].map(value => <button key={value} className={`pill ${store.currency === value ? 'is-active' : ''}`} aria-pressed={store.currency === value} onClick={() => store.setCurrency(value)}>{value === 'XOF' ? 'CFA (XOF)' : value}</button>)}</div>
+    <p className="showcase-note"><a href="https://www.exchangerate-api.com" target="_blank" rel="noreferrer">Rates By Exchange Rate API</a></p>
    </>}
    {info === 'menu' && <nav className="dialog-nav" aria-label={t('Explore navigation')}>{[['Collections', 'collections'], ['About us', 'about'], ['Summer trends', 'summer']].map(([label = '', id = '']) => <Link key={id} to="/" hash={id} search={{ collection: 'women' }} onClick={() => setInfo(null)}>{t(label)}<Arrow /></Link>)}<button onClick={() => setInfo('faq')}>{t('FAQ')}<Arrow /></button></nav>}
   </DialogContent></Dialog>
