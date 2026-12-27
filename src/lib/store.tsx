@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import { addCartLine, cartKey, restoreCart, serializeCart, updateCartQuantity, type CartLine } from './cart';
 import { unitPrice, type Product } from './catalog';
 import { convert, currencyForCountry, formatAmount, type Currency, type Language, type Rates } from './money';
-import { fr } from './i18n';
+import { es, fr } from './i18n';
 
 // Storage can be blocked (private browsing, strict settings); the shop still works without it.
 const read = (key: string) => { try { return window.localStorage.getItem(key); } catch { return null; } };
@@ -23,7 +23,8 @@ function useStoreValue(detectedCountryCode: string | null, rates: Rates) {
  // Read saved choices after mounting so server and browser render the same first page.
  useEffect(() => {
   setCart(restoreCart(read('fuse-bag')));
-  setLanguage(read('fuse-language') === 'fr' ? 'fr' : 'en');
+  const saved = read('fuse-language');
+  setLanguage(saved === 'fr' || saved === 'es' ? saved : 'en');
   setChosenCountry(read('fuse-country') || null);
   setChosenCurrency(read('fuse-currency-choice') || null);
   setReady(true);
@@ -42,7 +43,7 @@ function useStoreValue(detectedCountryCode: string | null, rates: Rates) {
   countryCode, chosenCountry,
   // Picking a country switches prices to its currency.
   chooseCountry: (code: string) => { setChosenCountry(code); setChosenCurrency(null); },
-  t: (text: string) => language === 'fr' ? fr[text] ?? text : text,
+  t: (text: string) => language === 'en' ? text : { fr, es }[language][text] ?? text,
   money: (amount: number) => formatAmount(amount, currency, language),
   unit,
   price: (usd: number) => formatAmount(convert(usd, currency, rates), currency, language),

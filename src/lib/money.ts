@@ -4,7 +4,8 @@ import countryToCurrency from 'country-to-currency';
 export const currencies = ['USD', 'EUR', 'XOF'] as const;
 /** An ISO 4217 code such as 'USD' or 'JPY'. */
 export type Currency = string;
-export type Language = 'en' | 'fr';
+export type Language = 'en' | 'fr' | 'es';
+const locales: Record<Language, string> = { en: 'en-US', fr: 'fr-FR', es: 'es-ES' };
 /** Units of each currency per US dollar. */
 export type Rates = Record<string, number>;
 
@@ -25,7 +26,7 @@ export function convert(usd: number, currency: Currency, rates: Rates) {
 export function formatAmount(amount: number, currency: Currency, language: Language) {
  // A bare "$" or "£" is shared by many currencies, so only the three main ones use the short symbol.
  const short = (currencies as readonly string[]).includes(currency);
- return new Intl.NumberFormat(language === 'fr' ? 'fr-FR' : 'en-US', {
+ return new Intl.NumberFormat(locales[language], {
   style: 'currency', currency, currencyDisplay: short ? 'narrowSymbol' : 'symbol',
   ...(Number.isInteger(amount) ? { minimumFractionDigits: 0 } : {}),
  }).format(amount);
