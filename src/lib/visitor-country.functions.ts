@@ -5,5 +5,5 @@ import { resolveVisitorCountry } from './visitor-country';
 export const getVisitorCountry = createServerFn({ method: 'GET' }).handler(async () => {
  setResponseHeader('Cache-Control', 'private, no-store');
  const request = getRequest() as Request & { cf?: { country?: unknown } };
- return { countryCode: resolveVisitorCountry(request.cf?.country, getRequestHeader('cf-ipcountry')) };
+ return { countryCode: resolveVisitorCountry(request.cf?.country, getRequestHeader('cf-ipcountry') ?? getRequestHeader('x-vercel-ip-country')) };
 });
