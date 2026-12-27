@@ -4,6 +4,7 @@ import { ArrowRight, Menu, ShoppingBasket, Minus, Plus, Check } from 'lucide-rea
 import { z } from 'zod';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { filterProducts, type Product } from '@/lib/catalog';
+import { addCartLine, cartKey, cartSubtotal, updateCartQuantity, type CartLine } from '@/lib/cart';
 import heroLeft from '@/assets/fuse-hoodies.asset.json';
 import heroRight from '@/assets/fuse-performance.asset.json';
 import women from '@/assets/fuse-lilac.asset.json';
@@ -39,7 +40,7 @@ function SectionHeading({ label, children, id }: { label: string; children: Reac
 const faqItems = [
  ['What is FUSE?', 'FUSE — Wear the Vision. Explore activewear, relaxed layers, and everyday essentials.'],
  ['Where can I explore the collections?', 'Browse the Women, Men, or All filters in our collections section. Select any piece for a closer look.'],
- ['Can I place an order on this website?', 'This website is a collection showcase. Online ordering is not available yet.'],
+ ['Can I place an order on this website?', 'You can preview a shopping cart, choose sizes, and update quantities. Checkout is not connected yet, so no orders or payments can be placed. The cart clears when you refresh.'],
  ['Are the prices and product details final?', 'The $45 prices follow the supplied design. Product names are descriptive showcase names; final availability and specifications have not been provided.'],
 ];
 const information: Record<string, { title: string; text: string }> = {
@@ -61,6 +62,11 @@ function Storefront() {
  const [info, setInfo] = useState<string | null>(null);
  const [size, setSize] = useState('M');
  const [quantity, setQuantity] = useState(1);
+ const [cart, setCart] = useState<CartLine[]>([]);
+ const [cartOpen, setCartOpen] = useState(false);
+ const [reviewing, setReviewing] = useState(false);
+ const cartCount = cart.reduce((total, line) => total + line.quantity, 0);
+ const openCart = () => { setReviewing(false); setCartOpen(true); };
  useEffect(() => setReady(true), []);
  const catalog = filterProducts(active);
  const choose = (value: string, scroll = false) => {
@@ -75,7 +81,7 @@ function Storefront() {
    <header className="header">
     <nav className="main-nav" aria-label="Main navigation"><a className="pill" href="#collections">COLLECTIONS</a><a className="pill" href="#about">ABOUT</a><button className="pill" onClick={() => setInfo('faq')}>FAQ</button></nav>
     <a className="wordmark" href="#" aria-label="FUSE home"><img src={fuseLogo.url} alt="FUSE" width={190} height={95} /><span className="brand-tagline">WEAR THE VISION</span></a>
-    <div className="header-actions"><button className="icon-button language" aria-label="Language: English" onClick={() => setInfo('language')}>EN</button><button className="icon-button" aria-label="Open menu" onClick={() => setInfo('menu')} data-testid={ready ? 'menu-ready' : 'menu-loading'}><Menu size={19} /></button><button className="icon-button" aria-label="Open shopping bag" onClick={() => setInfo('bag')}><ShoppingBasket size={20} /></button></div>
+    <div className="header-actions"><button className="icon-button language" aria-label="Language: English" onClick={() => setInfo('language')}>EN</button><button className="icon-button" aria-label="Open menu" onClick={() => setInfo('menu')} data-testid={ready ? 'menu-ready' : 'menu-loading'}><Menu size={19} /></button><button className="icon-button cart-trigger" aria-label="Open shopping bag" onClick={openCart}><ShoppingBasket size={20} />{cartCount > 0 && <span className="cart-count" aria-label={`${cartCount} items in bag`}>{cartCount}</span>}</button></div>
    </header>
    <main>
     <section className="hero" aria-label="Wear the Vision">
@@ -122,7 +128,23 @@ function Storefront() {
     <div className="footer-bottom"><span>© {new Date().getUTCFullYear()} FUSE. All rights reserved.</span><div className="social-links">{['Facebook', 'Twitter', 'Youtube', 'Instagram', 'TikTok'].map(label => <button className="pill" key={label} onClick={() => setInfo('social')}>{label}</button>)}</div></div>
    </footer>
   </div>
-  <Dialog open={selected !== null} onOpenChange={open => { if (!open) setSelected(null); }}><DialogContent className="product-dialog">{selected && <><img className="detail-image" src={selected.image} alt={selected.name} /><div className="detail-content"><span className="eyebrow">FUSE COLLECTION</span><DialogTitle>{selected.name}</DialogTitle><DialogDescription>Wear the Vision. Explore FUSE activewear and everyday style in our collection showcase.</DialogDescription><div className="detail-price">${selected.price}</div><span className="field-label">EXPLORE A SIZE</span><div className="size-options">{['XS', 'S', 'M', 'L', 'XL'].map(value => <button className={`pill ${size === value ? 'is-active' : ''}`} aria-pressed={size === value} key={value} onClick={() => setSize(value)}>{value}</button>)}</div><div className="quantity-row"><span className="field-label">QUANTITY</span><div><button aria-label="Decrease quantity" disabled={quantity === 1} onClick={() => setQuantity(q => Math.max(1, q - 1))}><Minus size={16} /></button><output aria-label="Quantity">{quantity}</output><button aria-label="Increase quantity" disabled={quantity === 10} onClick={() => setQuantity(q => Math.min(10, q + 1))}><Plus size={16} /></button></div></div><p className="availability"><Check size={15} /> COLLECTION SHOWCASE</p><p className="showcase-note">Online ordering is not available. Prices follow the supplied design; sizes and stock are not confirmed.</p></div></>}</DialogContent></Dialog>
+  <Dialog open={selected !== null} onOpenChange={open => { if (!open) setSelected(null); }}><DialogContent className="product-dialog">{selected && <><img className="detail-image" src={selected.image} alt={selected.name} /><div className="detail-content"><span className="eyebrow">FUSE COLLECTION</span><DialogTitle>{selected.name}</DialogTitle><DialogDescription>Wear the Vision. Explore FUSE activewear and everyday style in our collection showcase.</DialogDescription><div className="detail-price">${selected.price}</div><span className="field-label">EXPLORE A SIZE</span><div className="size-options">{['XS', 'S', 'M', 'L', 'XL'].map(value => <button className={`pill ${size === value ? 'is-active' : ''}`} aria-pressed={size === value} key={value} onClick={() => setSize(value)}>{value}</button>)}</div><div className="quantity-row"><span className="field-label">QUANTITY</span><div><button aria-label="Decrease quantity" disabled={quantity === 1} onClick={() => setQuantity(q => Math.max(1, q - 1))}><Minus size={16} /></button><output aria-label="Quantity">{quantity}</output><button aria-label="Increase quantity" disabled={quantity === 10} onClick={() => setQuantity(q => Math.min(10, q + 1))}><Plus size={16} /></button></div></div><p className="availability"><Check size={15} /> COLLECTION SHOWCASE</p><p className="showcase-note">Preview only: prices, sizes, and stock are not confirmed. Checkout is not connected.</p><button className="shop-button" onClick={() => { setCart(lines => addCartLine(lines, selected, size, quantity)); setSelected(null); openCart(); }}>ADD TO PREVIEW BAG<Arrow small /></button></div></>}</DialogContent></Dialog>
+  <Dialog open={cartOpen} onOpenChange={setCartOpen}><DialogContent className="information-dialog cart-dialog">
+   <DialogTitle>{reviewing ? 'Review your bag' : 'Your shopping bag'}</DialogTitle>
+   <DialogDescription>Cart preview only. Products, prices, and sizes are not confirmed. Your bag clears when you refresh.</DialogDescription>
+   {cart.length === 0 ? <div className="cart-empty"><ShoppingBasket size={38} aria-hidden="true" /><p>Your bag is empty.</p><button className="pill is-active" onClick={() => { setCartOpen(false); choose('all', true); }}>EXPLORE COLLECTIONS</button></div> : <>
+    <ul className="cart-lines">{cart.map(line => <li className="cart-line" key={cartKey(line)}>
+     <img src={line.product.image} alt={line.product.name} width={78} height={100} />
+     <div className="cart-line-content"><p className="cart-line-name">{line.product.name}</p><p className="showcase-note">Size {line.size} · ${line.product.price.toFixed(2)} each</p>
+      <div className="quantity-row"><div><button aria-label={`Decrease ${line.product.name} size ${line.size}`} disabled={line.quantity === 1} onClick={() => setCart(lines => updateCartQuantity(lines, cartKey(line), line.quantity - 1))}><Minus size={14} /></button><output aria-label={`${line.product.name} size ${line.size} quantity`}>{line.quantity}</output><button aria-label={`Increase ${line.product.name} size ${line.size}`} disabled={line.quantity === 10} onClick={() => setCart(lines => updateCartQuantity(lines, cartKey(line), line.quantity + 1))}><Plus size={14} /></button></div><strong>${(line.quantity * line.product.price).toFixed(2)}</strong></div>
+      <button className="cart-remove" aria-label={`Remove ${line.product.name} size ${line.size}`} onClick={() => setCart(lines => lines.filter(item => cartKey(item) !== cartKey(line)))}>Remove</button>
+     </div>
+    </li>)}</ul>
+    <div className="cart-summary" aria-live="polite"><span>Preview subtotal</span><strong data-testid="cart-subtotal">${cartSubtotal(cart).toFixed(2)}</strong></div>
+    <p className="showcase-note">Shipping and taxes are not calculated. No payment will be taken.</p>
+    {reviewing ? <><p className="checkout-pending" role="status">Checkout is not connected. Online ordering will be available after the store, products, and shipping are configured.</p><button className="pill is-active" disabled>CHECKOUT UNAVAILABLE</button><button className="pill" onClick={() => setReviewing(false)}>BACK TO BAG</button></> : <button className="shop-button cart-review" onClick={() => setReviewing(true)}>REVIEW BAG<Arrow small /></button>}
+   </>}
+  </DialogContent></Dialog>
   <Dialog open={info !== null} onOpenChange={open => { if (!open) setInfo(null); }}><DialogContent className="information-dialog">
    <DialogTitle>{info === 'faq' ? 'Frequently asked questions' : info === 'menu' ? 'Explore FUSE' : info === 'language' ? 'Website language' : currentInfo?.title ?? 'FUSE'}</DialogTitle>
    <DialogDescription>{info === 'faq' ? 'A few things to know about our collection showcase.' : info === 'menu' ? 'Find your everyday comfort.' : info === 'language' ? 'This website is currently available in English.' : currentInfo?.text}</DialogDescription>

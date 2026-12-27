@@ -4,7 +4,8 @@
 - [x] Verify desktop, phone, collection filtering, and product views.
 
 # Online ordering
-- [ ] Connect Shopify — waiting for your choice of a new or existing store.
-- [ ] Connect confirmed FUSE products, sizes, prices, and stock.
-- [ ] Add a shopping cart and Shopify checkout.
-- [ ] Verify cart updates and checkout handoff.
+- [ ] Connect Shopify — setup skipped; waiting for your go-ahead.
+- [ ] Connect confirmed FUSE products, sizes, prices, and stock — waiting for store setup and real product details.
+- [x] Add a session-only cart preview with size selection, quantity updates, removal, and subtotal.
+- [ ] Add real checkout and verify checkout handoff — waiting for Shopify setup.
+- [x] Verify the cart preview on desktop and phone.
