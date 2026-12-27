@@ -19,6 +19,8 @@ export type Product = {
  id: number;
  slug: string;
  name: string;
+ /** Only what the photos show. Add fabric, fit and care details once confirmed. */
+ description: { en: string; fr: string };
  type: 'jacket' | 'top' | 'set' | 'hoodie' | 'shorts' | 'caps' | 'bottles';
  image: string;
  gender: 'women' | 'men' | 'unisex';
@@ -33,13 +35,13 @@ export type Product = {
 };
 
 export const products: Product[] = [
- { id: 11, slug: 'horizon-zip-jacket', name: 'Horizon Zip Jacket', type: 'jacket', image: jacketFront, gallery: [jacketFront, jacketBack, jacketSide], gender: 'women', price: 45 },
- { id: 12, slug: 'horizon-mesh-cap', name: 'Horizon Mesh Cap', type: 'caps', image: capFront, gallery: [capFront, capSide], sizes: ['ONE SIZE'], gender: 'women', price: 45 },
- { id: 1, slug: 'pulse-performance-tee', name: 'Pulse Performance Tee', type: 'top', image: tee, gender: 'women', price: 45 },
- { id: 2, slug: 'bloom-seamless-set', name: 'Bloom Seamless Set', type: 'set', image: lilac, gender: 'women', price: 45 },
- { id: 3, slug: 'vision-oversized-hoodie', name: 'Vision Oversized Hoodie', type: 'hoodie', image: hoodies, gender: 'unisex', price: 45 },
- { id: 9, slug: 'stride-training-shorts', name: 'Stride Training Shorts', type: 'shorts', image: shorts, gender: 'men', price: 45 },
- { id: 13, slug: 'trail-bottle', name: 'Trail Bottle', type: 'bottles', image: bottles, sizes: ['ONE SIZE'], gender: 'unisex', price: 45 },
+ { id: 11, slug: 'horizon-zip-jacket', name: 'Horizon Zip Jacket', description: { en: 'A light blue-grey zip-up jacket with a high collar, textured panels on the sleeves, a flap across the upper back and the FUSE logo on the chest, sleeves and back.', fr: 'Veste zippée bleu-gris clair à col montant, avec empiècements texturés aux manches, rabat en haut du dos et logo FUSE sur la poitrine, les manches et le dos.' }, type: 'jacket', image: jacketFront, gallery: [jacketFront, jacketBack, jacketSide], gender: 'women', price: 45 },
+ { id: 12, slug: 'horizon-mesh-cap', name: 'Horizon Mesh Cap', description: { en: 'A light blue-grey cap with perforated side panels, a curved brim and the FUSE logo on the front and side.', fr: 'Casquette bleu-gris clair à empiècements ajourés, visière courbée et logo FUSE devant et sur le côté.' }, type: 'caps', image: capFront, gallery: [capFront, capSide], sizes: ['ONE SIZE'], gender: 'women', price: 45 },
+ { id: 1, slug: 'pulse-performance-tee', name: 'Pulse Performance Tee', description: { en: 'A fitted dark top in a textured knit, with a white FUSE logo across the chest.', fr: 'Haut ajusté foncé en maille texturée, avec logo FUSE blanc sur la poitrine.' }, type: 'top', image: tee, gender: 'women', price: 45 },
+ { id: 2, slug: 'bloom-seamless-set', name: 'Bloom Seamless Set', description: { en: 'A lilac set pairing a ribbed long-sleeve top with fitted shorts, with a white FUSE logo on the leg.', fr: 'Ensemble lilas composé d’un haut côtelé à manches longues et d’un short ajusté, avec logo FUSE blanc sur la jambe.' }, type: 'set', image: lilac, gender: 'women', price: 45 },
+ { id: 3, slug: 'vision-oversized-hoodie', name: 'Vision Oversized Hoodie', description: { en: 'A sage-grey hoodie with a relaxed, oversized shape, a front pouch pocket and the FUSE logo on the chest.', fr: 'Sweat à capuche gris-vert, coupe ample, avec poche kangourou et logo FUSE sur la poitrine.' }, type: 'hoodie', image: hoodies, gender: 'unisex', price: 45 },
+ { id: 9, slug: 'stride-training-shorts', name: 'Stride Training Shorts', description: { en: 'Navy training shorts with an elasticated waistband, a small side split at the hem and a FUSE logo on the leg.', fr: 'Short de sport bleu marine à taille élastiquée, petite fente latérale et logo FUSE sur la jambe.' }, type: 'shorts', image: shorts, gender: 'men', price: 45 },
+ { id: 13, slug: 'trail-bottle', name: 'Trail Bottle', description: { en: 'A bottle with a carry loop, a contour-line pattern and the FUSE logo. Pictured in red and slate blue.', fr: 'Bouteille avec anse de transport, motif à lignes de relief et logo FUSE. Photographiée en rouge et en bleu ardoise.' }, type: 'bottles', image: bottles, sizes: ['ONE SIZE'], gender: 'unisex', price: 45 },
 ];
 
 export const unitPrice = (product: Product) => product.salePrice ?? product.price;

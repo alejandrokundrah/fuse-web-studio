@@ -18,9 +18,6 @@ const faqItems = [
 ] as const;
 const information: Record<string, { title: string; text: string }> = {
  about: { title: 'Wear the Vision', text: 'Wear the Vision. FUSE brings activewear and everyday style together: confident movement, effortless layers, and a look that is your own.' },
- shipping: { title: 'Shipping information', text: 'Shipping destinations, delivery times, and return policies have not yet been provided. Online orders are not currently available on this website.' },
- terms: { title: 'Website information', text: 'This website showcases the FUSE collection. Displayed prices and product names are not a confirmed offer for sale. Online ordering is not available.' },
- contact: { title: 'Get in touch', text: 'Official contact details have not yet been provided. Please check the brand’s verified channels for enquiries.' },
  social: { title: 'Stay connected', text: 'Official social profile links have not yet been provided. Explore the latest looks in our summer collection.' },
 };
 
@@ -47,7 +44,7 @@ export function Shell({ children }: { children: (openInfo: (key: string) => void
      <div><h4>{t('SHOP NOW')}</h4>{shopLink('COLLECTIONS', { collection: 'all' })}{shopLink('SETS', { collection: 'all', category: 'sets' })}{shopLink('SALE', { collection: 'all', category: 'sale' })}{shopLink('BESTSELLERS', { collection: 'all', category: 'bestsellers' })}</div>
      <div><h4>{t('SHOP BY')}</h4>{shopLink('MALE', { collection: 'men' })}{shopLink('FEMALE', { collection: 'women' })}{shopLink('UNISEX', { collection: 'all' })}</div>
      <div><h4>{t('ACCESSORIES')}</h4>{accessoryCategories.map(category => shopLink(category.toUpperCase(), { collection: 'all', category }))}</div>
-     <div><h4>{t('OUR COMPANY')}</h4><Link to="/" hash="about" search={{ collection: 'women' }}>{t('ABOUT US')}</Link><button onClick={() => setInfo('terms')}>{t('TERMS OF USE')}</button><button onClick={() => setInfo('contact')}>{t('CONTACT US')}</button><button onClick={() => setInfo('shipping')}>{t('SHIPPING TERMS')}</button></div>
+     <div><h4>{t('OUR COMPANY')}</h4><Link to="/" hash="about" search={{ collection: 'women' }}>{t('ABOUT US')}</Link><Link to="/info/$page" params={{ page: 'terms' }}>{t('TERMS OF USE')}</Link><Link to="/info/$page" params={{ page: 'privacy' }}>{t('PRIVACY POLICY')}</Link><Link to="/info/$page" params={{ page: 'contact' }}>{t('CONTACT US')}</Link><Link to="/info/$page" params={{ page: 'shipping' }}>{t('SHIPPING TERMS')}</Link><Link to="/info/$page" params={{ page: 'returns' }}>{t('RETURNS')}</Link><Link to="/info/$page" params={{ page: 'size-guide' }}>{t('SIZE GUIDE')}</Link></div>
     </div>
     <div className="footer-bottom"><span>© {new Date().getUTCFullYear()} FUSE. {t('All rights reserved.')}</span><div className="social-links">{['Facebook', 'Twitter', 'Youtube', 'Instagram', 'TikTok'].map(label => <button className="pill" key={label} onClick={() => setInfo('social')}>{label}</button>)}</div></div>
    </footer>
