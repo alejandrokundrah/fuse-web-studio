@@ -49,7 +49,7 @@ const faqItems = [
  ['What is FUSE?', 'FUSE — Wear the Vision. Explore activewear, relaxed layers, and everyday essentials.'],
  ['Where can I explore the collections?', 'Browse the Women, Men, or All filters in our collections section. Select any piece for a closer look.'],
  ['Can I place an order on this website?', 'You can preview a shopping cart, choose sizes, and update quantities. Checkout is not connected yet, so no orders or payments can be placed. The cart clears when you refresh.'],
- ['Are the prices and product details final?', 'The $45 prices follow the supplied design. Product names are descriptive showcase names; final availability and specifications have not been provided.'],
+ ['Are the prices and product details final?', 'The $45 prices follow the supplied design. Final availability and specifications have not been provided.'],
 ];
 const information: Record<string, { title: string; text: string }> = {
  about: { title: 'Wear the Vision', text: 'Wear the Vision. FUSE brings activewear and everyday style together: confident movement, effortless layers, and a look that is your own.' },
