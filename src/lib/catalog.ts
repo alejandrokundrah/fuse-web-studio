@@ -13,6 +13,11 @@ import caseAngle from '@/assets/fuse-suitcase-angle.webp';
 import caseBack from '@/assets/fuse-suitcase-back.webp';
 import caseSide from '@/assets/fuse-suitcase-side.webp';
 import bagsDuo from '@/assets/fuse-bags-duo.webp';
+import hoodieFront from '@/assets/fuse-logo-hoodie-front.webp';
+import hoodieRight from '@/assets/fuse-logo-hoodie-right.webp';
+import hoodieLeft from '@/assets/fuse-logo-hoodie-left.webp';
+import hoodieBack from '@/assets/fuse-logo-hoodie-back.webp';
+import hoodieClose from '@/assets/fuse-logo-hoodie-close.webp';
 import jacketFront from '@/assets/fuse-jacket-front.webp';
 import jacketBack from '@/assets/fuse-jacket-back.webp';
 import jacketSide from '@/assets/fuse-jacket-side.webp';
@@ -45,6 +50,7 @@ export type Product = {
 };
 
 export const products: Product[] = [
+ { id: 17, slug: 'signature-logo-hoodie', name: 'Signature Logo Hoodie', description: { en: 'A heather grey pullover hoodie with a relaxed, oversized shape, dropped shoulders, a front pouch pocket, ribbed cuffs and hem, and large black FUSE logos on the front and back. The jeans shown are not included.', fr: 'Sweat à capuche gris chiné, coupe ample, épaules tombantes, poche kangourou, poignets et bas côtelés, avec grands logos FUSE noirs devant et au dos. Le jean photographié n’est pas inclus.' }, type: 'hoodie', image: hoodieFront, gallery: [hoodieFront, hoodieRight, hoodieLeft, hoodieBack, hoodieClose], gender: 'men', price: 45 },
  { id: 15, slug: 'transit-flap-backpack', name: 'Transit Flap Backpack', description: { en: 'A grey matte backpack with a clip-fastened flap, a zipped front pocket, side pockets, a top handle, padded shoulder straps with a chest strap and a tonal FUSE logo.', fr: 'Sac à dos gris mat à rabat avec fermeture à clip, poche avant zippée, poches latérales, poignée, bretelles rembourrées avec sangle de poitrine et logo FUSE ton sur ton.' }, type: 'bags', image: packFront, gallery: [packFront, packSide, packBack, bagsDuo], sizes: ['ONE SIZE'], gender: 'unisex', price: 45 },
  { id: 16, slug: 'transit-spinner-suitcase', name: 'Transit Spinner Suitcase', description: { en: 'A grey matte suitcase with four double spinner wheels, a telescopic handle, a top carry handle, a zipped front pocket and a tonal FUSE logo.', fr: 'Valise grise mate à quatre roues doubles pivotantes, avec poignée télescopique, poignée de portage, poche avant zippée et logo FUSE ton sur ton.' }, type: 'bags', image: caseAngle, gallery: [caseAngle, caseBack, caseSide, bagsDuo], sizes: ['ONE SIZE'], gender: 'unisex', price: 45 },
  { id: 14, slug: 'summit-hooded-jacket', name: 'Summit Hooded Jacket', description: { en: 'A dark teal hooded pullover jacket with a relaxed, oversized shape, elasticated cuffs and a FUSE patch on the sleeve. The headband and sunglasses shown are not included.', fr: 'Veste à capuche à enfiler, bleu canard foncé, coupe ample, poignets élastiqués et écusson FUSE sur la manche. Le bandeau et les lunettes photographiés ne sont pas inclus.' }, type: 'jacket', image: tealSide, gallery: [tealSide, tealFront, tealAngle], gender: 'men', price: 45 },
