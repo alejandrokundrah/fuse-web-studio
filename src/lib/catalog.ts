@@ -3,6 +3,9 @@ import lilac from '@/assets/fuse-lilac.webp';
 import hoodies from '@/assets/fuse-hoodies.webp';
 import shorts from '@/assets/fuse-shorts.webp';
 import bottles from '@/assets/fuse-bottles.webp';
+import tealSide from '@/assets/fuse-teal-jacket-side.webp';
+import tealFront from '@/assets/fuse-teal-jacket-front.webp';
+import tealAngle from '@/assets/fuse-teal-jacket-angle.webp';
 import jacketFront from '@/assets/fuse-jacket-front.webp';
 import jacketBack from '@/assets/fuse-jacket-back.webp';
 import jacketSide from '@/assets/fuse-jacket-side.webp';
@@ -35,6 +38,7 @@ export type Product = {
 };
 
 export const products: Product[] = [
+ { id: 14, slug: 'summit-hooded-jacket', name: 'Summit Hooded Jacket', description: { en: 'A dark teal hooded pullover jacket with a relaxed, oversized shape, elasticated cuffs and a FUSE patch on the sleeve. The headband and sunglasses shown are not included.', fr: 'Veste à capuche à enfiler, bleu canard foncé, coupe ample, poignets élastiqués et écusson FUSE sur la manche. Le bandeau et les lunettes photographiés ne sont pas inclus.' }, type: 'jacket', image: tealSide, gallery: [tealSide, tealFront, tealAngle], gender: 'men', price: 45 },
  { id: 11, slug: 'horizon-zip-jacket', name: 'Horizon Zip Jacket', description: { en: 'A light blue-grey zip-up jacket with a high collar, textured panels on the sleeves, a flap across the upper back and the FUSE logo on the chest, sleeves and back.', fr: 'Veste zippée bleu-gris clair à col montant, avec empiècements texturés aux manches, rabat en haut du dos et logo FUSE sur la poitrine, les manches et le dos.' }, type: 'jacket', image: jacketFront, gallery: [jacketFront, jacketBack, jacketSide], gender: 'women', price: 45 },
  { id: 12, slug: 'horizon-mesh-cap', name: 'Horizon Mesh Cap', description: { en: 'A light blue-grey cap with perforated side panels, a curved brim and the FUSE logo on the front and side.', fr: 'Casquette bleu-gris clair à empiècements ajourés, visière courbée et logo FUSE devant et sur le côté.' }, type: 'caps', image: capFront, gallery: [capFront, capSide], sizes: ['ONE SIZE'], gender: 'women', price: 45 },
  { id: 1, slug: 'pulse-performance-tee', name: 'Pulse Performance Tee', description: { en: 'A fitted dark top in a textured knit, with a white FUSE logo across the chest.', fr: 'Haut ajusté foncé en maille texturée, avec logo FUSE blanc sur la poitrine.' }, type: 'top', image: tee, gender: 'women', price: 45 },
