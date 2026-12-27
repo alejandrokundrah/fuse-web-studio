@@ -259,7 +259,8 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 400; }
 .detail-content .detail-price { font-size: 26px; }
 .field-label { font-size: 10px; font-weight: 600; }
 .size-options { display: flex; gap: 7px; flex-wrap: wrap; }
-.size-options .pill { padding: 11px 15px; }
+.size-options .pill { gap: 8px; padding: 11px 15px; }
+.size-options .country-flag { width: 20px; height: 15px; margin-block: -2px; }
 .quantity-row { display: flex; align-items: center; justify-content: space-between; }
 .quantity-row > div { display: flex; align-items: center; gap: 16px; }
 .quantity-row button { border: 1px solid var(--border); background: transparent; border-radius: 50%; width: 30px; height: 30px; display: grid; place-items: center; }
