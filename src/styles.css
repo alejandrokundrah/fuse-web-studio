@@ -444,6 +444,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 400; }
 .info-page p + p { margin-top: 8px; }
 .info-page dl { display: grid; gap: 12px; margin-top: 24px; }
 .info-page dt { font-weight: 700; }
-.info-page table { width: 100%; border-collapse: collapse; margin-top: 28px; }
+.info-page table { width: 100%; border-collapse: collapse; }
 .info-page th, .info-page td { border-bottom: 1px solid var(--border); padding: 10px; text-align: left; }
 .size-guide-link { font-size: 12px; text-decoration: underline; align-self: flex-start; }
