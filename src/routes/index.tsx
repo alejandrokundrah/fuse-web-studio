@@ -7,18 +7,18 @@ import { filterProducts, type Product } from '@/lib/catalog';
 import { addCartLine, cartKey, cartSubtotal, updateCartQuantity, type CartLine } from '@/lib/cart';
 import { CountrySelector } from '@/components/country-selector';
 import { getVisitorCountry } from '@/lib/visitor-country.functions';
-import heroLeft from '@/assets/fuse-hoodies.asset.json';
-import heroRight from '@/assets/fuse-performance.asset.json';
-import women from '@/assets/fuse-lilac.asset.json';
-import men from '@/assets/fuse-shorts.asset.json';
-import philosophy from '@/assets/fuse-hoodies.asset.json';
-import campaign from '@/assets/fuse-performance.asset.json';
-import summerMen from '@/assets/fuse-shorts.asset.json';
-import sport from '@/assets/fuse-lilac.asset.json';
-import blue from '@/assets/fuse-hoodies.asset.json';
-import green from '@/assets/fuse-performance.asset.json';
-import casual from '@/assets/fuse-bottles.asset.json';
-import fuseLogo from '@/assets/fuse-logo-transparent.asset.json';
+import heroLeft from '@/assets/fuse-hoodies.webp';
+import heroRight from '@/assets/fuse-performance.webp';
+import women from '@/assets/fuse-lilac.webp';
+import men from '@/assets/fuse-shorts.webp';
+import philosophy from '@/assets/fuse-hoodies.webp';
+import campaign from '@/assets/fuse-performance.webp';
+import summerMen from '@/assets/fuse-shorts.webp';
+import sport from '@/assets/fuse-lilac.webp';
+import blue from '@/assets/fuse-hoodies.webp';
+import green from '@/assets/fuse-performance.webp';
+import casual from '@/assets/fuse-bottles.webp';
+import fuseLogo from '@/assets/fuse-logo-transparent.png';
 
 export const Route = createFileRoute('/')({
  validateSearch: z.object({ collection: z.string().default('women').catch('women') }),
@@ -89,21 +89,21 @@ function Storefront() {
   <div className="page-shell">
    <header className="header">
     <nav className="main-nav" aria-label="Main navigation"><a className="pill" href="#collections">COLLECTIONS</a><a className="pill" href="#about">ABOUT</a><button className="pill" onClick={() => setInfo('faq')}>FAQ</button></nav>
-    <a className="wordmark" href="#" aria-label="FUSE home"><img src={fuseLogo.url} alt="FUSE" width={190} height={95} /><span className="brand-tagline">WEAR THE VISION</span></a>
+    <a className="wordmark" href="#" aria-label="FUSE home"><img src={fuseLogo} alt="FUSE" width={190} height={95} /><span className="brand-tagline">WEAR THE VISION</span></a>
     <div className="header-actions"><CountrySelector /><button className="icon-button language" aria-label="Language: English" onClick={() => setInfo('language')}>EN</button><button className="icon-button" aria-label="Open menu" onClick={() => setInfo('menu')} data-testid={ready ? 'menu-ready' : 'menu-loading'}><Menu size={19} /></button><button className="icon-button cart-trigger" aria-label="Open shopping bag" onClick={openCart}><ShoppingBasket size={20} />{cartCount > 0 && <span className="cart-count" aria-label={`${cartCount} items in bag`}>{cartCount}</span>}</button></div>
    </header>
    <main>
     <section className="hero" aria-label="Wear the Vision">
-     <div className="hero-photo hero-left"><img src={heroLeft.url} alt="FUSE oversized hoodies in soft grey" fetchPriority="high" width={1521} height={1920} /></div>
-     <div className="hero-photo hero-right"><img src={heroRight.url} alt="FUSE black performance top with the signature logo" fetchPriority="high" width={1464} height={1920} /></div>
+     <div className="hero-photo hero-left"><img src={heroLeft} alt="FUSE oversized hoodies in soft grey" fetchPriority="high" width={1521} height={1920} /></div>
+     <div className="hero-photo hero-right"><img src={heroRight} alt="FUSE black performance top with the signature logo" fetchPriority="high" width={1464} height={1920} /></div>
      <div className="hero-title"><h1>WEAR THE VISION</h1></div>
      <div className="shop-cutout"><button className="shop-button" onClick={() => choose('all', true)}>SHOP NOW<Arrow /></button></div>
     </section>
     <section className="section about-section" id="about">
      <SectionHeading label="ABOUT US">ACTIVEWEAR AND EVERYDAY STYLE.<br className="desktop-break" /> ONE SHARED VISION.</SectionHeading>
      <div className="category-grid">
-      <button className="category-card" onClick={() => choose('women', true)}><img src={women.url} alt="FUSE lilac activewear set" loading="lazy" /><h3 className="category-label">WOMEN</h3><span className="category-arrow"><Arrow /></span></button>
-      <button className="category-card" onClick={() => choose('men', true)}><img src={men.url} alt="FUSE navy training shorts" loading="lazy" /><h3 className="category-label">MEN</h3><span className="category-arrow"><Arrow /></span></button>
+      <button className="category-card" onClick={() => choose('women', true)}><img src={women} alt="FUSE lilac activewear set" loading="lazy" /><h3 className="category-label">WOMEN</h3><span className="category-arrow"><Arrow /></span></button>
+      <button className="category-card" onClick={() => choose('men', true)}><img src={men} alt="FUSE navy training shorts" loading="lazy" /><h3 className="category-label">MEN</h3><span className="category-arrow"><Arrow /></span></button>
      </div>
     </section>
     <section className="section collections-section" id="collections">
@@ -113,22 +113,22 @@ function Storefront() {
     </section>
     <section className="section philosophy-section">
      <SectionHeading label="OUR PHILOSOPHY">YOUR VISION. YOUR MOVEMENT.<br className="desktop-break" /> YOUR EVERYDAY.</SectionHeading>
-     <div className="philosophy-image"><img src={philosophy.url} alt="FUSE matching grey hoodies, styled together" loading="lazy" /><div className="story-cutout"><button className="shop-button" onClick={() => setInfo('about')}>DISCOVER OUR STORY<Arrow small /></button></div></div>
+     <div className="philosophy-image"><img src={philosophy} alt="FUSE matching grey hoodies, styled together" loading="lazy" /><div className="story-cutout"><button className="shop-button" onClick={() => setInfo('about')}>DISCOVER OUR STORY<Arrow small /></button></div></div>
     </section>
     <section className="section summer-section" id="summer">
      <SectionHeading label="THE FUSE EDIT">FROM YOUR FIRST MOVE<br className="desktop-break" /> TO YOUR EVERYDAY MOMENT</SectionHeading>
      <div className="summer-grid">{[
-      { name: 'TRAINING SHORTS', image: summerMen.url, filter: 'men', className: 'summer-a' },
-      { name: 'ACTIVE SETS', image: sport.url, filter: 'women', className: 'summer-b' },
-      { name: 'EVERYDAY LAYERS', image: blue.url, filter: 'women', className: 'summer-tall' },
-      { name: 'PERFORMANCE', image: green.url, filter: 'women', className: 'summer-c' },
-      { name: 'DAILY ESSENTIALS', image: casual.url, filter: 'men', className: 'summer-d' },
+      { name: 'TRAINING SHORTS', image: summerMen, filter: 'men', className: 'summer-a' },
+      { name: 'ACTIVE SETS', image: sport, filter: 'women', className: 'summer-b' },
+      { name: 'EVERYDAY LAYERS', image: blue, filter: 'women', className: 'summer-tall' },
+      { name: 'PERFORMANCE', image: green, filter: 'women', className: 'summer-c' },
+      { name: 'DAILY ESSENTIALS', image: casual, filter: 'men', className: 'summer-d' },
      ].map(item => <button key={item.name} className={`summer-card ${item.className}`} onClick={() => choose(item.filter, true)} aria-label={`Explore ${item.name.toLowerCase()} collection`}><img src={item.image} alt={`${item.name.toLowerCase()} look`} loading="lazy" /><div className="product-caption"><span>{item.name}<br />COLLECTION</span><Arrow /></div></button>)}</div>
     </section>
-    <section className="campaign"><img src={campaign.url} alt="FUSE signature performance top" loading="lazy" /><h2>WEAR THE VISION.<br />MAKE YOUR MOVE.</h2><span className="campaign-note">EXPERIENCE THE DIFFERENCE FIRSTHAND</span><div className="shop-cutout"><button className="shop-button" onClick={() => choose('all', true)}>SHOP NOW<Arrow /></button></div></section>
+    <section className="campaign"><img src={campaign} alt="FUSE signature performance top" loading="lazy" /><h2>WEAR THE VISION.<br />MAKE YOUR MOVE.</h2><span className="campaign-note">EXPERIENCE THE DIFFERENCE FIRSTHAND</span><div className="shop-cutout"><button className="shop-button" onClick={() => choose('all', true)}>SHOP NOW<Arrow /></button></div></section>
    </main>
    <footer>
-    <div className="footer-main"><a className="wordmark footer-wordmark" href="#" aria-label="FUSE home"><img src={fuseLogo.url} alt="FUSE" width={190} height={95} /><span className="brand-tagline">WEAR THE VISION</span></a>
+    <div className="footer-main"><a className="wordmark footer-wordmark" href="#" aria-label="FUSE home"><img src={fuseLogo} alt="FUSE" width={190} height={95} /><span className="brand-tagline">WEAR THE VISION</span></a>
      <div><h4>SHOP NOW</h4>{['COLLECTIONS', 'SETS', 'SALE', 'BESTSELLERS'].map(label => <button key={label} onClick={() => choose('all', true)}>{label}</button>)}</div>
      <div><h4>SHOP NOW</h4><button onClick={() => choose('men', true)}>MALE</button><button onClick={() => choose('women', true)}>FEMALE</button><button onClick={() => choose('all', true)}>UNISEX</button></div>
      <div><h4>ACCESSORIES</h4>{['CAPS', 'BELTS', 'BAGS', 'WATCHES'].map(label => <button key={label} onClick={() => setInfo('accessories')}>{label}</button>)}</div>
