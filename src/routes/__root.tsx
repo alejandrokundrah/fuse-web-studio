@@ -12,6 +12,7 @@ import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { StoreProvider } from "../lib/store";
+import { FALLBACK_RATES } from "../lib/money";
 import { getVisitorCountry } from "../lib/visitor-country.functions";
 
 function NotFoundComponent() {
@@ -102,7 +103,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     try {
       return await getVisitorCountry();
     } catch {
-      return { countryCode: null };
+      return { countryCode: null, rates: FALLBACK_RATES };
     }
   },
   staleTime: Infinity,
@@ -128,11 +129,12 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { countryCode, rates } = Route.useLoaderData();
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <StoreProvider>
+      <StoreProvider detectedCountryCode={countryCode} rates={rates}>
         <Outlet />
       </StoreProvider>
     </QueryClientProvider>
