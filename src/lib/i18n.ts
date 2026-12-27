@@ -58,6 +58,8 @@ export const fr: Record<string, string> = {
  'This opens your email app with the message ready to send.': 'Votre messagerie s’ouvre avec le message prêt à envoyer.',
  'QUESTIONS ABOUT FUSE?': 'UNE QUESTION SUR FUSE ?',
  'TALK TO US.': 'PARLONS-EN.',
+ 'CONTACT': 'CONTACT',
+ 'Contact us': 'Nous contacter',
 };
 
 export const es: Record<string, string> = {
@@ -215,4 +217,6 @@ export const es: Record<string, string> = {
  'This opens your email app with the message ready to send.': 'Se abrirá tu aplicación de correo con el mensaje listo para enviar.',
  'QUESTIONS ABOUT FUSE?': '¿DUDAS SOBRE FUSE?',
  'TALK TO US.': 'HABLEMOS.',
+ 'CONTACT': 'CONTACTO',
+ 'Contact us': 'Contacto',
 };

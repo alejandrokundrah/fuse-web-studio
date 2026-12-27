@@ -480,3 +480,8 @@ a.contact-tile:hover .arrow-circle { background: var(--foreground); color: var(-
  .contact-form { padding: 28px 22px; }
  .contact-form h2 { font-size: 29px; }
 }
+/* Four header links need tighter spacing on small tablets. */
+@media (min-width: 701px) and (max-width: 850px) {
+ .main-nav { gap: 4px; }
+ .main-nav .pill { padding: 10px 9px; font-size: 10px; }
+}
