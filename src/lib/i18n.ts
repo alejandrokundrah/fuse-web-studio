@@ -60,6 +60,8 @@ export const fr: Record<string, string> = {
  'TALK TO US.': 'PARLONS-EN.',
  'CONTACT': 'CONTACT',
  'Contact us': 'Nous contacter',
+ 'SWIPE TO ADD TO BAG': 'GLISSEZ POUR AJOUTER',
+ 'ADDED': 'AJOUTÉ',
 };
 
 export const es: Record<string, string> = {
@@ -219,4 +221,6 @@ export const es: Record<string, string> = {
  'TALK TO US.': 'HABLEMOS.',
  'CONTACT': 'CONTACTO',
  'Contact us': 'Contacto',
+ 'SWIPE TO ADD TO BAG': 'DESLIZA PARA AÑADIR',
+ 'ADDED': 'AÑADIDO',
 };

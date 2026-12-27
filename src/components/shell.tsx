@@ -6,6 +6,7 @@ import { cartKey } from '@/lib/cart';
 import { currencies } from '@/lib/money';
 import { accessoryCategories, type Category } from '@/lib/catalog';
 import { useStore } from '@/lib/store';
+import { useReveal } from '@/lib/use-reveal';
 import { countryFlagImages } from '@/lib/country-flag-assets';
 import { CountrySelector } from '@/components/country-selector';
 import { Arrow } from '@/components/arrow';
@@ -25,6 +26,7 @@ const information: Record<string, { title: string; text: string }> = {
 export function Shell({ children }: { children: (openInfo: (key: string) => void) => ReactNode }) {
  const store = useStore();
  const { t, cart, cartOpen, setCartOpen } = store;
+ useReveal();
  const [info, setInfo] = useState<string | null>(null);
  const [reviewing, setReviewing] = useState(false);
  const cartCount = cart.reduce((total, line) => total + line.quantity, 0);
@@ -37,7 +39,7 @@ export function Shell({ children }: { children: (openInfo: (key: string) => void
    <header className="header">
     <nav className="main-nav" aria-label={t('Main navigation')}><Link className="pill" to="/" hash="collections" search={prev => ({ ...prev, collection: prev.collection ?? 'women' })}>{t('COLLECTIONS')}</Link><Link className="pill" to="/" hash="about" search={prev => ({ ...prev, collection: prev.collection ?? 'women' })}>{t('ABOUT')}</Link><button className="pill" onClick={() => setInfo('faq')}>{t('FAQ')}</button><Link className="pill" activeProps={{ className: 'is-active' }} to="/info/$page" params={{ page: 'contact' }}>{t('CONTACT')}</Link></nav>
     {logo('wordmark')}
-    <div className="header-actions"><CountrySelector /><button className="icon-button language" aria-label={t('Language and currency')} onClick={() => setInfo('language')}>{store.language.toUpperCase()}</button><button className="icon-button" aria-label={t('Open menu')} onClick={() => setInfo('menu')} data-testid={store.ready ? 'menu-ready' : 'menu-loading'}><Menu size={19} /></button><button className="icon-button cart-trigger" aria-label={t('Open shopping bag')} onClick={() => setCartOpen(true)}><ShoppingBasket size={20} />{cartCount > 0 && <span className="cart-count" aria-label={`${cartCount} ${t('items in bag')}`}>{cartCount}</span>}</button></div>
+    <div className="header-actions"><CountrySelector /><button className="icon-button language" aria-label={t('Language and currency')} onClick={() => setInfo('language')}>{store.language.toUpperCase()}</button><button className="icon-button" aria-label={t('Open menu')} onClick={() => setInfo('menu')} data-testid={store.ready ? 'menu-ready' : 'menu-loading'}><Menu size={19} /></button><button className="icon-button cart-trigger" aria-label={t('Open shopping bag')} onClick={() => setCartOpen(true)}><ShoppingBasket size={20} />{cartCount > 0 && <span key={cartCount} className="cart-count" aria-label={`${cartCount} ${t('items in bag')}`}>{cartCount}</span>}</button></div>
    </header>
    <main>{children(setInfo)}</main>
    <footer>
