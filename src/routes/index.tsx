@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, Menu, ShoppingBasket, Minus, Plus, Check } from 'lucide-react';
 import { z } from 'zod';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
-import { filterProducts, type Product } from '@/lib/catalog';
+import { filterProducts, products, type Product } from '@/lib/catalog';
 import { addCartLine, cartKey, cartSubtotal, updateCartQuantity, type CartLine } from '@/lib/cart';
 import { CountrySelector } from '@/components/country-selector';
 import { getVisitorCountry } from '@/lib/visitor-country.functions';
@@ -57,7 +57,7 @@ const information: Record<string, { title: string; text: string }> = {
  shipping: { title: 'Shipping information', text: 'Shipping destinations, delivery times, and return policies have not yet been provided. Online orders are not currently available on this website.' },
  terms: { title: 'Website information', text: 'This website showcases the FUSE collection. Displayed prices and descriptive product names are not a confirmed offer for sale. Online ordering is not available.' },
  contact: { title: 'Get in touch', text: 'Official contact details have not yet been provided. Please check the brand’s verified channels for enquiries.' },
- accessories: { title: 'Complete your look', text: 'The accessories collection is not currently included in this showcase. Explore our casual clothing and summer collections below.' },
+ accessories: { title: 'Complete your look', text: 'This accessory is not currently included in this showcase. Explore our casual clothing and summer collections below.' },
  social: { title: 'Stay connected', text: 'Official social profile links have not yet been provided. Explore the latest looks in our summer collection.' },
 };
 
@@ -70,6 +70,7 @@ function Storefront() {
  const [selected, setSelected] = useState<Product | null>(null);
  const [info, setInfo] = useState<string | null>(null);
  const [size, setSize] = useState('M');
+ const [photo, setPhoto] = useState('');
  const [quantity, setQuantity] = useState(1);
  const [cart, setCart] = useState<CartLine[]>([]);
  const [cartOpen, setCartOpen] = useState(false);
@@ -82,7 +83,7 @@ function Storefront() {
   void navigate({ search: prev => ({ ...prev, collection: value }), resetScroll: false });
   if (scroll) document.getElementById('collections')?.scrollIntoView({ behavior: 'smooth' });
  };
- const openProduct = (product: Product) => { setSelected(product); setSize('M'); setQuantity(1); };
+ const openProduct = (product: Product) => { setSelected(product); setPhoto(product.image); setSize(product.sizes?.[0] ?? 'M'); setQuantity(1); };
  const currentInfo = info ? information[info] : undefined;
  return <>
   <div className="announcement">FUSE — WEAR THE VISION. MOVE WITH PURPOSE. MAKE IT YOURS.</div>
@@ -131,13 +132,13 @@ function Storefront() {
     <div className="footer-main"><a className="wordmark footer-wordmark" href="#" aria-label="FUSE home"><img src={fuseLogo} alt="FUSE" width={190} height={95} /><span className="brand-tagline">WEAR THE VISION</span></a>
      <div><h4>SHOP NOW</h4>{['COLLECTIONS', 'SETS', 'SALE', 'BESTSELLERS'].map(label => <button key={label} onClick={() => choose('all', true)}>{label}</button>)}</div>
      <div><h4>SHOP NOW</h4><button onClick={() => choose('men', true)}>MALE</button><button onClick={() => choose('women', true)}>FEMALE</button><button onClick={() => choose('all', true)}>UNISEX</button></div>
-     <div><h4>ACCESSORIES</h4>{['CAPS', 'BELTS', 'BAGS', 'WATCHES'].map(label => <button key={label} onClick={() => setInfo('accessories')}>{label}</button>)}</div>
+     <div><h4>ACCESSORIES</h4>{['CAPS', 'BELTS', 'BAGS', 'WATCHES'].map(label => <button key={label} onClick={() => { const cap = products.find(product => product.id === 12); if (label === 'CAPS' && cap) openProduct(cap); else setInfo('accessories'); }}>{label}</button>)}</div>
      <div><h4>OUR COMPANY</h4><a href="#about">ABOUT US</a><button onClick={() => setInfo('terms')}>TERMS OF USE</button><button onClick={() => setInfo('contact')}>CONTACT US</button><button onClick={() => setInfo('shipping')}>SHIPPING TERMS</button></div>
     </div>
     <div className="footer-bottom"><span>© {new Date().getUTCFullYear()} FUSE. All rights reserved.</span><div className="social-links">{['Facebook', 'Twitter', 'Youtube', 'Instagram', 'TikTok'].map(label => <button className="pill" key={label} onClick={() => setInfo('social')}>{label}</button>)}</div></div>
    </footer>
   </div>
-  <Dialog open={selected !== null} onOpenChange={open => { if (!open) setSelected(null); }}><DialogContent className="product-dialog">{selected && <><img className="detail-image" src={selected.image} alt={selected.name} /><div className="detail-content"><span className="eyebrow">FUSE COLLECTION</span><DialogTitle>{selected.name}</DialogTitle><DialogDescription>Wear the Vision. Explore FUSE activewear and everyday style in our collection showcase.</DialogDescription><div className="detail-price">${selected.price}</div><span className="field-label">EXPLORE A SIZE</span><div className="size-options">{['XS', 'S', 'M', 'L', 'XL'].map(value => <button className={`pill ${size === value ? 'is-active' : ''}`} aria-pressed={size === value} key={value} onClick={() => setSize(value)}>{value}</button>)}</div><div className="quantity-row"><span className="field-label">QUANTITY</span><div><button aria-label="Decrease quantity" disabled={quantity === 1} onClick={() => setQuantity(q => Math.max(1, q - 1))}><Minus size={16} /></button><output aria-label="Quantity">{quantity}</output><button aria-label="Increase quantity" disabled={quantity === 10} onClick={() => setQuantity(q => Math.min(10, q + 1))}><Plus size={16} /></button></div></div><p className="availability"><Check size={15} /> COLLECTION SHOWCASE</p><p className="showcase-note">Preview only: prices, sizes, and stock are not confirmed. Checkout is not connected.</p><button className="shop-button" onClick={() => { setCart(lines => addCartLine(lines, selected, size, quantity)); setSelected(null); openCart(); }}>ADD TO PREVIEW BAG<Arrow small /></button></div></>}</DialogContent></Dialog>
+  <Dialog open={selected !== null} onOpenChange={open => { if (!open) setSelected(null); }}><DialogContent className="product-dialog">{selected && <><div className="detail-media"><img className="detail-image" src={photo} alt={selected.name} />{selected.gallery && <div className="detail-thumbs" role="group" aria-label="Product photos">{selected.gallery.map((src, index) => <button key={src} aria-label={`Show photo ${index + 1}`} aria-pressed={photo === src} onClick={() => setPhoto(src)}><img src={src} alt="" /></button>)}</div>}</div><div className="detail-content"><span className="eyebrow">FUSE COLLECTION</span><DialogTitle>{selected.name}</DialogTitle><DialogDescription>Wear the Vision. Explore FUSE activewear and everyday style in our collection showcase.</DialogDescription><div className="detail-price">${selected.price}</div><span className="field-label">EXPLORE A SIZE</span><div className="size-options">{(selected.sizes ?? ['XS', 'S', 'M', 'L', 'XL']).map(value => <button className={`pill ${size === value ? 'is-active' : ''}`} aria-pressed={size === value} key={value} onClick={() => setSize(value)}>{value}</button>)}</div><div className="quantity-row"><span className="field-label">QUANTITY</span><div><button aria-label="Decrease quantity" disabled={quantity === 1} onClick={() => setQuantity(q => Math.max(1, q - 1))}><Minus size={16} /></button><output aria-label="Quantity">{quantity}</output><button aria-label="Increase quantity" disabled={quantity === 10} onClick={() => setQuantity(q => Math.min(10, q + 1))}><Plus size={16} /></button></div></div><p className="availability"><Check size={15} /> COLLECTION SHOWCASE</p><p className="showcase-note">Preview only: prices, sizes, and stock are not confirmed. Checkout is not connected.</p><button className="shop-button" onClick={() => { setCart(lines => addCartLine(lines, selected, size, quantity)); setSelected(null); openCart(); }}>ADD TO PREVIEW BAG<Arrow small /></button></div></>}</DialogContent></Dialog>
   <Dialog open={cartOpen} onOpenChange={setCartOpen}><DialogContent className="information-dialog cart-dialog">
    <DialogTitle>{reviewing ? 'Review your bag' : 'Your shopping bag'}</DialogTitle>
    <DialogDescription>Cart preview only. Products, prices, and sizes are not confirmed. Your bag clears when you refresh.</DialogDescription>
