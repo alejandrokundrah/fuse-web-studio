@@ -51,6 +51,13 @@ export const fr: Record<string, string> = {
  'Business name': 'Raison sociale', 'Email': 'E-mail', 'Phone': 'Téléphone', 'WhatsApp': 'WhatsApp', 'Address': 'Adresse',
  'Official contact details have not been published yet.': 'Les coordonnées officielles ne sont pas encore publiées.',
  'Chest (cm)': 'Poitrine (cm)', 'Waist (cm)': 'Taille (cm)', 'Hips (cm)': 'Hanches (cm)',
+ 'Send us a message': 'Envoyez-nous un message',
+ 'Your name': 'Votre nom',
+ 'Your message': 'Votre message',
+ 'SEND MESSAGE': 'ENVOYER LE MESSAGE',
+ 'This opens your email app with the message ready to send.': 'Votre messagerie s’ouvre avec le message prêt à envoyer.',
+ 'QUESTIONS ABOUT FUSE?': 'UNE QUESTION SUR FUSE ?',
+ 'TALK TO US.': 'PARLONS-EN.',
 };
 
 export const es: Record<string, string> = {
@@ -201,4 +208,11 @@ export const es: Record<string, string> = {
  'Chest (cm)': 'Pecho (cm)',
  'Waist (cm)': 'Cintura (cm)',
  'Hips (cm)': 'Cadera (cm)',
+ 'Send us a message': 'Envíanos un mensaje',
+ 'Your name': 'Tu nombre',
+ 'Your message': 'Tu mensaje',
+ 'SEND MESSAGE': 'ENVIAR MENSAJE',
+ 'This opens your email app with the message ready to send.': 'Se abrirá tu aplicación de correo con el mensaje listo para enviar.',
+ 'QUESTIONS ABOUT FUSE?': '¿DUDAS SOBRE FUSE?',
+ 'TALK TO US.': 'HABLEMOS.',
 };
