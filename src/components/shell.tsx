@@ -34,7 +34,7 @@ export function Shell({ children }: { children: (openInfo: (key: string) => void
  const shopLink = (label: string, search: { collection: string; category?: Category }) => <Link key={label} to="/" search={search} hash="collections">{t(label)}</Link>;
  const logo = (className: string) => <Link className={className} to="/" search={{ collection: 'women' }} aria-label={t('FUSE home')}><img src={fuseLogo} alt="FUSE" width={190} height={95} /><span className="brand-tagline">WEAR THE VISION</span></Link>;
  return <>
-  <div className="announcement">{t('FUSE — WEAR THE VISION. MOVE WITH PURPOSE. MAKE IT YOURS.')}</div>
+  <div className="announcement"><div className="ticker">{[0, 1].map(group => <div className="ticker-group" key={group} aria-hidden={group === 1}>{[0, 1, 2].map(copy => <span key={copy} aria-hidden={copy > 0}>{t('FUSE — WEAR THE VISION. MOVE WITH PURPOSE. MAKE IT YOURS.')}</span>)}</div>)}</div></div>
   <div className="page-shell">
    <header className="header">
     <nav className="main-nav" aria-label={t('Main navigation')}><Link className="pill" to="/" hash="collections" search={prev => ({ ...prev, collection: prev.collection ?? 'women' })}>{t('COLLECTIONS')}</Link><Link className="pill" to="/" hash="about" search={prev => ({ ...prev, collection: prev.collection ?? 'women' })}>{t('ABOUT')}</Link><button className="pill" onClick={() => setInfo('faq')}>{t('FAQ')}</button><Link className="pill" activeProps={{ className: 'is-active' }} to="/info/$page" params={{ page: 'contact' }}>{t('CONTACT')}</Link></nav>

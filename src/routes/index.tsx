@@ -58,7 +58,7 @@ function Storefront() {
     <section className="hero" aria-label="Wear the Vision">
      <div className="hero-photo hero-left"><img src={heroLeft} alt="FUSE oversized hoodies in soft grey" fetchPriority="high" width={1521} height={1920} /></div>
      <div className="hero-photo hero-right"><img src={heroRight} alt="FUSE black performance top with the signature logo" fetchPriority="high" width={1464} height={1920} /></div>
-     <div className="hero-title"><h1>WEAR THE VISION</h1></div>
+     <div className="hero-title"><h1>{['WEAR', 'THE', 'VISION'].map((word, index) => <span key={word}>{index > 0 && ' '}<span className="hero-word" style={{ animationDelay: `${150 + index * 180}ms` }}>{word}</span></span>)}</h1></div>
      <div className="shop-cutout"><button className="shop-button" onClick={() => choose('all', true)}>{t('SHOP NOW')}<Arrow /></button></div>
     </section>
     <section className="section about-section" id="about">
