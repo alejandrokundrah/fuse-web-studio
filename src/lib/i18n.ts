@@ -41,7 +41,7 @@ export const fr: Record<string, string> = {
  'Are the prices and product details final?': 'Les prix et les détails sont-ils définitifs ?', 'No. Final prices, availability and specifications have not been provided.': 'Non. Les prix, la disponibilité et les caractéristiques définitifs ne sont pas encore communiqués.',
  'Wear the Vision': 'Wear the Vision',
  'Wear the Vision. FUSE brings activewear and everyday style together: confident movement, effortless layers, and a look that is your own.': 'Wear the Vision. FUSE réunit sport et style au quotidien : des mouvements assurés, des pièces faciles et un look qui vous ressemble.',
- 'Stay connected': 'Restez connecté', 'Official social profile links have not yet been provided. Explore the latest looks in our summer collection.': 'Les réseaux sociaux officiels ne sont pas encore communiqués. Découvrez les derniers looks dans la collection d’été.',
+
  'Choose country': 'Choisir un pays', 'Choose your country': 'Choisissez votre pays', 'flag': 'drapeau',
  'Choose from all countries and territories. Prices are shown in that country’s currency when a rate is available. This selection does not confirm shipping availability or change the website language.': 'Choisissez parmi tous les pays et territoires. Les prix s’affichent dans la devise du pays lorsqu’un taux est disponible. Ce choix ne garantit pas la livraison et ne change pas la langue du site.',
  'Selected country': 'Pays choisi', 'Detected country': 'Pays détecté', 'Your country could not be detected. Please choose it below.': 'Votre pays n’a pas pu être détecté. Choisissez-le ci-dessous.',
@@ -185,8 +185,8 @@ export const es: Record<string, string> = {
  'No. Final prices, availability and specifications have not been provided.': 'No. Todavía no se han facilitado los precios, la disponibilidad ni las especificaciones definitivas.',
  'Wear the Vision': 'Wear the Vision',
  'Wear the Vision. FUSE brings activewear and everyday style together: confident movement, effortless layers, and a look that is your own.': 'Wear the Vision. FUSE une ropa deportiva y estilo diario: movimiento con confianza, capas sin esfuerzo y un look propio.',
- 'Stay connected': 'Síguenos',
- 'Official social profile links have not yet been provided. Explore the latest looks in our summer collection.': 'Aún no se han facilitado los perfiles sociales oficiales. Descubre los últimos looks en nuestra colección de verano.',
+
+
  'Choose country': 'Elegir país',
  'Choose your country': 'Elige tu país',
  'flag': 'bandera',
