@@ -1,7 +1,7 @@
 import type { FormEvent } from 'react';
 import { Arrow } from '@/components/arrow';
 import photo from '@/assets/fuse-hoodies.webp';
-import { contact } from '@/lib/site-info';
+import { contact, socials } from '@/lib/site-info';
 import { contactMailto } from '@/lib/contact';
 import { useStore } from '@/lib/store';
 
@@ -14,6 +14,7 @@ export function ContactDetails() {
   ['Email', contact.email, `mailto:${contact.email}`],
   ['Phone', contact.phone, `tel:${dial(contact.phone)}`],
   ['WhatsApp', contact.whatsapp, `https://wa.me/${dial(contact.whatsapp).slice(1)}`],
+  ...socials.map(({ name, handle, url }) => [name, handle, url]),
   ['Address', contact.address, ''],
  ].filter(([, value]) => value);
  function send(event: FormEvent<HTMLFormElement>) {
@@ -30,7 +31,7 @@ export function ContactDetails() {
   {details.length
    ? <ul className="contact-tiles">{details.map(([label = '', value, href]) => {
       const content = <><span className="eyebrow">{t(label)}</span><strong>{value}</strong></>;
-      return <li key={label}>{href ? <a className="contact-tile" href={href}>{content}<Arrow small /></a> : <div className="contact-tile">{content}</div>}</li>;
+      return <li key={label}>{href ? <a className="contact-tile" href={href} {...(href.startsWith('https:') && { target: '_blank', rel: 'noopener noreferrer' })}>{content}<Arrow small /></a> : <div className="contact-tile">{content}</div>}</li>;
      })}</ul>
    : <p>{t('Official contact details have not been published yet.')}</p>}
   {contact.email && <section className="contact-panel">

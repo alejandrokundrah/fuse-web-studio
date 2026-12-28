@@ -6,6 +6,7 @@ import { cartKey } from '@/lib/cart';
 import { currencies } from '@/lib/money';
 import { accessoryCategories, type Category } from '@/lib/catalog';
 import { useStore } from '@/lib/store';
+import { socials } from '@/lib/site-info';
 import { useReveal } from '@/lib/use-reveal';
 import { countryFlagImages } from '@/lib/country-flag-assets';
 import { CountrySelector } from '@/components/country-selector';
@@ -20,7 +21,6 @@ const faqItems = [
 ] as const;
 const information: Record<string, { title: string; text: string }> = {
  about: { title: 'Wear the Vision', text: 'Wear the Vision. FUSE brings activewear and everyday style together: confident movement, effortless layers, and a look that is your own.' },
- social: { title: 'Stay connected', text: 'Official social profile links have not yet been provided. Explore the latest looks in our summer collection.' },
 };
 
 export function Shell({ children }: { children: (openInfo: (key: string) => void) => ReactNode }) {
@@ -49,7 +49,7 @@ export function Shell({ children }: { children: (openInfo: (key: string) => void
      <div><h4>{t('ACCESSORIES')}</h4>{accessoryCategories.map(category => shopLink(category.toUpperCase(), { collection: 'all', category }))}</div>
      <div><h4>{t('OUR COMPANY')}</h4><Link to="/" hash="about" search={{ collection: 'women' }}>{t('ABOUT US')}</Link><Link to="/info/$page" params={{ page: 'terms' }}>{t('TERMS OF USE')}</Link><Link to="/info/$page" params={{ page: 'privacy' }}>{t('PRIVACY POLICY')}</Link><Link to="/info/$page" params={{ page: 'contact' }}>{t('CONTACT US')}</Link><Link to="/info/$page" params={{ page: 'shipping' }}>{t('SHIPPING TERMS')}</Link><Link to="/info/$page" params={{ page: 'returns' }}>{t('RETURNS')}</Link><Link to="/info/$page" params={{ page: 'size-guide' }}>{t('SIZE GUIDE')}</Link></div>
     </div>
-    <div className="footer-bottom"><span>© {new Date().getUTCFullYear()} FUSE. {t('All rights reserved.')}</span><div className="social-links">{['Facebook', 'Twitter', 'Youtube', 'Instagram', 'TikTok'].map(label => <button className="pill" key={label} onClick={() => setInfo('social')}>{label}</button>)}</div></div>
+    <div className="footer-bottom"><span>© {new Date().getUTCFullYear()} FUSE. {t('All rights reserved.')}</span><div className="social-links">{socials.map(({ name, url }) => <a className="pill" key={name} href={url} target="_blank" rel="noopener noreferrer">{name}</a>)}</div></div>
    </footer>
   </div>
   <Dialog open={cartOpen} onOpenChange={open => { setCartOpen(open); if (!open) setReviewing(false); }}><DialogContent className="information-dialog cart-dialog">

@@ -4,12 +4,17 @@
  */
 export const contact = {
  businessName: '',
- email: 'fusebrand@gmail.com',
+ email: 'fuse.wearhq@gmail.com',
  /** Include the country code, e.g. +221 … */
  phone: '+221 76 955 48 29',
  whatsapp: '',
  address: 'Dakar, Senegal',
 };
+
+export const socials = [
+ { name: 'Instagram', handle: '@fusewearhq', url: 'https://www.instagram.com/fusewearhq' },
+ { name: 'TikTok', handle: '@fusewearhq', url: 'https://www.tiktok.com/@fusewearhq' },
+];
 
 type SizeRow = { size: string; chest: string; waist: string; hips: string };
 
