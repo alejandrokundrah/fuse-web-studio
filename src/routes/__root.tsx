@@ -12,6 +12,7 @@ import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { StoreProvider } from "../lib/store";
+import { Splash } from "../components/splash";
 import { FALLBACK_RATES } from "../lib/money";
 import { getVisitorCountry } from "../lib/visitor-country.functions";
 
@@ -133,6 +134,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <Splash />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <StoreProvider detectedCountryCode={countryCode} rates={rates}>
         <Outlet />
