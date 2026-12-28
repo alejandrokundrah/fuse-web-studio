@@ -566,3 +566,19 @@ main { overflow-x: clip; animation: page-in .5s ease backwards; }
  .ticker-group span { white-space: normal; }
  .ticker-group + .ticker-group, .ticker-group span + span { display: none; }
 }
+
+/* Loading screen. */
+.splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--background); border-bottom: 14px solid var(--primary); animation: splash-exit .55s 1.4s cubic-bezier(.7, 0, .3, 1) forwards; }
+.splash-brand { display: grid; justify-items: center; gap: 10px; }
+.splash-brand img { width: min(260px, 62vw); height: auto; animation: splash-logo .7s cubic-bezier(.2, .8, .2, 1) both; }
+.splash-tagline { font-size: 11px; font-weight: 700; letter-spacing: 5px; animation: rise .6s .25s both; }
+.splash-bar { width: 160px; height: 4px; margin-top: 18px; overflow: hidden; border-radius: 99px; background: color-mix(in oklch, var(--foreground) 12%, transparent); }
+.splash-bar span { display: block; height: 100%; background: var(--primary); transform-origin: left; animation: splash-load 1.35s cubic-bezier(.4, 0, .2, 1) both; }
+@keyframes splash-logo { from { opacity: 0; scale: .7; rotate: -6deg; } }
+@keyframes splash-load { from { transform: scaleX(0); } }
+@keyframes splash-exit { to { transform: translateY(-100%); visibility: hidden; } }
+/* Hold the home page entrance until the loading screen has gone. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+ :root:has(.splash) :is(.hero-word, .hero-photo, .shop-cutout) { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) { .splash { display: none; } }
