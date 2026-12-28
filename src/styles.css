@@ -454,7 +454,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 400; }
 /* Contact page, built from the home page pieces. */
 .contact-page { margin-top: 32px; }
 .contact-page h1 { font-size: clamp(30px, 3.5vw, 52px); line-height: 1.12; letter-spacing: -.8px; }
-.contact-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.contact-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 18px; }
 .contact-tiles li { display: grid; }
 .contact-tile { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 34px; min-height: 150px; padding: 26px 64px 24px 28px; border-radius: 32px; background: var(--card); }
 .contact-tile strong { font-family: var(--font-display); font-weight: 400; font-size: clamp(19px, 1.8vw, 26px); line-height: 1.2; overflow-wrap: anywhere; }
